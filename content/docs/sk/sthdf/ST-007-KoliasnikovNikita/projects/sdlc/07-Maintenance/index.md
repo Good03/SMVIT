@@ -32,11 +32,11 @@ description: "{{DESCRIPTION}}"
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Koliasnikov Nikita"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Koliasnikov Nikita"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -133,7 +133,7 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-007-KoliasnikovNikita -->
 
-# # 07 Maintenance
+# 07 Maintenance
 
 Údržba, drobné vylepšenia a plán aktualizácií.
 
