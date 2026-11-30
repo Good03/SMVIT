@@ -15,7 +15,7 @@ fm_version_comment: ""
 id: "KNIFE_OVERVIEW_LIST"
 
 # Unikátne UUID – generuje skript
-guid: "be6877b3-b60d-49a8-9efb-b2a900463a13"
+guid: "3e7bc8ad-c802-4427-a284-481980694ae0"
 
 
 # 🧭 CONTEXT ---------------------------------------------------------
@@ -69,7 +69,7 @@ locale: "sk"
 # 🕒 LIFECYCLE --------------------------------------------------------
 
 # Dátum vytvorenia – generuje skript
-created: "2025-11-23"
+created: "2026-11-30"
 
 # Dátum poslednej úpravy – dopĺňa človek
 modified: ""
@@ -135,11 +135,12 @@ fm_reserved2: ""
 # 🗂 KNIFE Overview – List
 
 <!-- fm-visible: start -->
-> **GUID:** `be6877b3-b60d-49a8-9efb-b2a900463a13`
+> **GUID:** `3e7bc8ad-c802-4427-a284-481980694ae0`
 > **Status:** `backlog` · **Author:** Roman Kazička · **License:** CC-BY-NC-SA-4.0
 <!-- fm-visible: end -->
 
 [📰 Blog](./KNIFE_Overview_Blog.md) | **[🗂 List](./KNIFE_Overview_List.md)** | [📊 Details](./KNIFE_Overview_Details.md) | [↩️ KNIFES](../index.md)
 
 
-_Žiadne KNIFE záznamy zatiaľ nie sú vygenerované. Tento obsah sa automaticky naplní príkazom `make knifes-overview`._
+- **KXXX011** · [KXXX011 – Oprava buildu Docusaurus v triednej šablóne 2026](../KXXX011-docusaurus-build-fix-class-template/) · _done_ · -
+- **KXXX007** · [KXXX007 – ESP32-C3 Super Mini a SPI OLED bez spájkovania](../KXXX007-esp32c3-oled-spi-bez-spajkovania/) · _done_ · -

@@ -32,11 +32,11 @@ description: "{{DESCRIPTION}}"
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Prykhodko Mykyta"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Prykhodko Mykyta"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------

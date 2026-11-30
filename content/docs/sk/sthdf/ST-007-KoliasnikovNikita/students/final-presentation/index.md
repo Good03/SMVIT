@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "final presentation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Final Presentation – Pocket Robot Buddy (priebežný stav)"
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Koliasnikov Nikita"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Koliasnikov Nikita"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: ["sthdf", "final-presentation"]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-11-27 20:35"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-27 20:35"
+modified: "2026-11-28 01:11"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,25 +135,29 @@ fm_reserved2: ""
 
 # 🎬 Final Presentation
 
+> Priebežný stav k 28. 11. 2026. Aktualizovať pred finálnou prezentáciou.
+
 ## 🔖 Stav projektu
-- Stručný update (čo funguje, čo nie)
+- **Funguje:** OLED displej, 9 tvárí, otáčanie hlavy, vibrácia, DC motor.
+- **Rozpracované:** dotyk, 3D model v Blenderi. **Chýba:** zvuk, batéria, odnímateľná hlava.
 
 ## 🧩 Výstupy podľa SDLC / V-modelu
-1. Business požiadavky
-2. Top Level Architecture
-3. Solution Architecture
-4. Analysis
-5. Design
-6. Implementation
-7. Verification & Testing
-8. Operation
+Rovnaké ako v [Project Outcomes](../project-outcomes/index.md).
 
 ## 🏆 Finálny produkt
-- Čo tím reálne dodal
-- Ako to vyzerá (screenshoty, demo, repo link)
+- Kód: [github.com/Good03/SMVIT/tree/main/app](https://github.com/Good03/SMVIT/tree/main/app) · Demo video: doplň · Slajdy (PDF): doplň
+
+| Prototyp | 3D model (Blender) |
+|---|---|
+| ![Breadboard](../../../PRJ_888_ST007_ST011/img/2026-11-02_breadboard-full-motor.jpg) | ![Blender](../../../PRJ_888_ST007_ST011/img/2026-11-28_blender-model-exploded.jpg) |
 
 ## 🧭 Porovnanie s Project Summary
-- Čo sme plánovali vs. čo sme naozaj dodali
+Tabuľka v [Project Outcomes](../project-outcomes/index.md).
+
+## 👤 Môj individuálny prínos
+- Celý projekt sme robili spolu s Mykytom (ST011): nápad, nákup dielov, zapojenie, firmvér, 3D model v Blenderi, dokumentácia.
+- KNIFE: [KXXX007](../../../../knifes/KXXX007-esp32c3-oled-spi-bez-spajkovania/index.md).
+- Commity: doplň výstup `git shortlog -sn`.
 
 ## ⏱️ Časovanie
 - 10–12 minút prezentácia + Q&A

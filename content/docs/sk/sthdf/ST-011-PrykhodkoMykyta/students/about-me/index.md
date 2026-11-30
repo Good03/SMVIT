@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "about me"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "About Me – Prykhodko Mykyta"
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Prykhodko Mykyta"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Prykhodko Mykyta"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: ["sthdf", "about-me"]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-11-27 20:26"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-27 20:26"
+modified: "2026-11-28 01:11"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -136,24 +136,28 @@ fm_reserved2: ""
 # 🙋 About Me
 
 ## 🔖 Základné informácie
-- Meno a priezvisko
-- Študentský GitHub profil (link)
-- Kontaktný e-mail
+- **Meno:** Mykyta Prykhodko (ST011)
+- **GitHub:** doplň
+- **Kontakt:** doplň (školský e-mail)
 
 ## 🎯 Profesijné záujmy
-- Oblasti, ktoré ma bavia (IT, dizajn, podnikanie, …)
-- Aké skúsenosti by som chcel získať
+- Embedded systémy a elektronika: ESP32, displeje, servá, motory.
+- Vývoj softvéru a nástroje okolo neho (Git, Docusaurus, automatizácia).
+- Chcem získať skúsenosť s celým vývojom fyzického produktu – od nápadu po prototyp.
 
 ## 💡 Moje hobby / záujmy
-- Šport, hudba, varenie, cestovanie …
-- Čokoľvek, čo odhaľuje „ľudskú stránku"
+- Lyžovanie – podľa mojej fotky s lyžami vznikol štýl robota v4 (lyžiarske okuliare ako displej).
+- doplň
 
 ## 🚀 Očakávania od predmetu
-- Čo chcem dosiahnuť v rámci kurzu
-- Čo očakávam od spolupráce s tímom a komunitou
+- Postaviť funkčný prototyp robota a naučiť sa digitálnu fabrikáciu (3D model, spájkovanie).
+- Viesť projekt systematicky podľa 7Ds a SDLC.
+- Spolupráca: jasné rozdelenie úloh v tíme a spätná väzba od vyučujúceho.
 
 ## 🚀 Čo viem ponúknuť
-- Čo chcem ponúknuť v rámci kurzu
+- Firmvér pre ESP32 (Arduino C++) a zapojenie modulov bez spájkovania.
+- Opravu buildu triednej šablóny – KNIFE [KXXX011](../../../../knifes/KXXX011-docusaurus-build-fix-class-template/index.md).
+- Jazyky: ukrajinčina, ruština, angličtina, slovenčina.
 
 ## Navigácia
 - [↩️ Späť](../index.md)

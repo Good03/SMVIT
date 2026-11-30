@@ -32,11 +32,11 @@ description: "{{DESCRIPTION}}"
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Koliasnikov Nikita"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Koliasnikov Nikita"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -133,7 +133,7 @@ fm_reserved2: ""
 
 <!-- SDLC_INSTANCE_ID: ST-007-KoliasnikovNikita -->
 
-# # 01 Requirements
+# 01 Requirements
 
 Zachytenie potrieb, cieľov a očakávaní používateľov. Pridaj user stories a nefunkčné požiadavky.
 

@@ -32,11 +32,11 @@ description: "{{DESCRIPTION}}"
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Prykhodko Mykyta"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Prykhodko Mykyta"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -151,9 +151,9 @@ Toto je rozcestník k tvojim povinným výstupom pre tento predmet.
 > procesom) — podľa pokynov kurzu.
 
 ## Rýchly checklist
-- [ ] About Me vyplnené
+- [x] About Me vyplnené
 - [ ] Knowledge Contribution (KNIFE) publikované / referencované
-- [ ] Project Summary schválené vyučujúcim
+- [x] Project Summary schválené vyučujúcim
 - [ ] Project Outcomes doplnené o odkazy (repo, video, demo)
 - [ ] Pitch hotový (5–7 min)
 - [ ] Finálna prezentácia hotová (10–12 min)

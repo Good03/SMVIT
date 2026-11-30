@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Robot Buddy, MDP concept v3</title>
+<meta name="description" content="Interactive 3D concept model of Pocket Robot Buddy, version 3: a round robot head in a flower cup on triangle tracks, next to a 10 cm ruler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root {
+  --bg: #eef5fc;
+  --bg-hi: #ffffff;
+  --ink: #20183d;
+  --muted: #535078;
+  --panel: rgba(255, 255, 255, 0.86);
+  --panel-line: rgba(166, 216, 245, 0.75);
+  --btn: #ffffff;
+  --line: #cde2f3;
+  --accent: #7b57d9;
+  --accent-ink: #ffffff;
+  --focus: #c9467f;
+  --bubble: #ffffff;
+  --bubble-ink: #4b2fa8;
+  --bubble-line: #f3b7d4;
+  --lift: 0 12px 32px rgba(40, 60, 120, 0.12);
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1426;
+    --bg-hi: #1f2a4a;
+    --ink: #eef3ff;
+    --muted: #aab4d6;
+    --panel: rgba(22, 28, 52, 0.88);
+    --panel-line: rgba(166, 216, 245, 0.18);
+    --btn: #1b2342;
+    --line: #33406b;
+    --accent: #a78bf7;
+    --accent-ink: #160f2e;
+    --focus: #f59ac6;
+    --bubble: #241c46;
+    --bubble-ink: #efe8ff;
+    --bubble-line: #7a5ad6;
+    --lift: 0 12px 32px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1426;
+  --bg-hi: #1f2a4a;
+  --ink: #eef3ff;
+  --muted: #aab4d6;
+  --panel: rgba(22, 28, 52, 0.88);
+  --panel-line: rgba(166, 216, 245, 0.18);
+  --btn: #1b2342;
+  --line: #33406b;
+  --accent: #a78bf7;
+  --accent-ink: #160f2e;
+  --focus: #f59ac6;
+  --bubble: #241c46;
+  --bubble-ink: #efe8ff;
+  --bubble-line: #7a5ad6;
+  --lift: 0 12px 32px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 58% 55% at 50% 46%, var(--bg-hi) 0%, var(--bg) 76%);
+  font-family: "Baloo 2", ui-rounded, "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#stage.dragging { cursor: grabbing; }
+#stage.over { cursor: pointer; }
+
+.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) 0 calc(26px + env(safe-area-inset-left, 0px));
+  pointer-events: none;
+}
+.top > * { pointer-events: auto; }
+h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.brand p {
+  margin: 6px 0 0;
+  max-width: 40ch;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--muted);
+}
+.icon-btn {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--btn);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--lift);
+}
+.icon-btn:hover { border-color: var(--accent); }
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn .off { display: none; }
+.icon-btn[aria-pressed="false"] .on { display: none; }
+.icon-btn[aria-pressed="false"] .off { display: block; }
+
+.bubble {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 7px 15px 5px;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--bubble);
+  color: var(--bubble-ink);
+  border: 2px solid var(--bubble-line);
+  box-shadow: var(--lift);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+}
+.bubble::before, .bubble::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: var(--bubble);
+  border: 2px solid var(--bubble-line);
+}
+.bubble::before { width: 12px; height: 12px; left: -9px; bottom: -11px; }
+.bubble::after { width: 7px; height: 7px; left: -17px; bottom: -19px; }
+
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 calc(12px + env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+  pointer-events: none;
+}
+.dock-panel {
+  pointer-events: auto;
+  padding: 12px 16px 14px;
+  border-radius: 24px;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  box-shadow: var(--lift);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.dock-panel h2 {
+  margin: 0 0 8px 4px;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--muted);
+}
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px 0 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--btn);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn span { padding-top: 2px; }
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: translateY(1px); }
+.btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:focus-visible, .icon-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.fallback {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.fallback[hidden] { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 640px) {
+  .top { padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-left: calc(18px + env(safe-area-inset-left, 0px)); padding-right: calc(16px + env(safe-area-inset-right, 0px)); }
+  .brand p { font-size: 14.5px; }
+  .bubble { font-size: 15px; }
+  .dock-panel { width: 100%; padding: 10px 12px 12px; border-radius: 22px; }
+  .btn { flex: 1 1 40%; padding: 0 10px; font-size: 16px; gap: 6px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .brand p { display: none; }
+  .dock { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .dock-panel { padding: 8px 12px 10px; }
+  .dock-panel h2 { display: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="3D model of a round light blue robot head with a round face screen, resting in a pink flower shaped cup on a white base with purple triangle tracks, a heart shaped clip on top, next to a 10 cm ruler"></canvas>
+
+<header class="top">
+  <div class="brand">
+    <h1>Pocket Robot Buddy</h1>
+    <p>MDP concept, version 3, shown next to a 10 cm ruler. Drag to turn it, scroll or pinch to zoom, tap the robot to poke it.</p>
+  </div>
+  <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on">
+    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/></svg>
+  </button>
+</header>
+
+<div class="bubble" id="bubble" aria-hidden="true">waking up</div>
+
+<div class="dock">
+  <section class="dock-panel" aria-labelledby="g-mdp">
+    <h2 id="g-mdp">MDP behaviours</h2>
+    <div class="btns">
+      <button class="btn" type="button" data-act="poke"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="3"/><path d="M6.8 9.3a7 7 0 0 1 10.4 0"/><path d="M4.2 6.6a10.8 10.8 0 0 1 15.6 0"/></svg><span>Poke</span></button>
+      <button class="btn" type="button" data-act="shake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l3-3 3 3 3-3 3 3 3-3 3 3"/><path d="M3 17l3-3 3 3 3-3 3 3 3-3 3 3"/></svg><span>Shake</span></button>
+      <button class="btn" type="button" data-act="sneeze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg><span>Sneeze</span></button>
+      <button class="btn" type="button" data-act="detach" id="detachBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M5 20h14"/></svg><span id="detachLabel">Detach head</span></button>
+    </div>
+  </section>
+</div>
+
+<p class="sr-only" id="announce" aria-live="polite"></p>
+
+<div class="fallback" id="fallback" hidden>The 3D model needs WebGL. Open this page in a current version of Chrome, Firefox, Safari or Edge.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var bubbleEl = document.getElementById('bubble');
+  var announceEl = document.getElementById('announce');
+  var fallback = document.getElementById('fallback');
+  function fail(msg) {
+    if (msg) fallback.textContent = msg;
+    fallback.hidden = false;
+    bubbleEl.hidden = true;
+  }
+  if (!window.THREE) { fail('The 3D library could not load. Check your connection and reload the page.'); return; }
+
+  var canvas = document.getElementById('stage');
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  } catch (e) { fail(); return; }
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = THREE.MathUtils.clamp;
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function col(hex) { return new THREE.Color(hex).convertSRGBToLinear(); }
+  function V2(x, y) { return new THREE.Vector2(x, y); }
+  function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.setClearColor(0x000000, 0);
+
+  // One scene unit is one centimetre.
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(30, 1, 0.5, 400);
+
+  /* ---------- studio environment ---------- */
+  (function makeEnvironment() {
+    var envScene = new THREE.Scene();
+    var geo = new THREE.SphereGeometry(20, 48, 24);
+    var pos = geo.attributes.position;
+    var colors = new Float32Array(pos.count * 3);
+    var top = col('#f7fbff'), mid = col('#d9e6f4'), bot = col('#5d6a8c'), c = new THREE.Color();
+    for (var i = 0; i < pos.count; i++) {
+      var y = pos.getY(i) / 20;
+      if (y >= 0) c.copy(mid).lerp(top, Math.min(1, y * 1.4)); else c.copy(mid).lerp(bot, Math.min(1, -y * 1.6));
+      colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    envScene.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+    function softbox(w, h, x, y, z, color) {
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: color, side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
+    }
+    softbox(10, 8, 7, 9, 9, new THREE.Color(3.4, 3.4, 3.4));
+    softbox(6, 6, -10, 6, 4, new THREE.Color(2.3, 1.7, 2.1));
+    softbox(12, 3, 0, 12, -8, new THREE.Color(1.8, 2.2, 2.6));
+    var pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+    pmrem.dispose();
+  })();
+
+  /* ---------- lights ---------- */
+  scene.add(new THREE.HemisphereLight(col('#f3f8ff'), col('#8a86a8'), 0.5));
+  var key = new THREE.DirectionalLight(col('#fffaf4'), 1.2);
+  key.position.set(14, 30, 22);
+  key.target.position.set(0, 3, 0);
+  scene.add(key.target);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.radius = 5;
+  key.shadow.camera.left = -10; key.shadow.camera.right = 10;
+  key.shadow.camera.top = 12; key.shadow.camera.bottom = -9;
+  key.shadow.camera.near = 5; key.shadow.camera.far = 80;
+  key.shadow.camera.updateProjectionMatrix();
+  key.shadow.bias = -0.0005;
+  key.shadow.normalBias = 0.05;
+  scene.add(key);
+  var fill = new THREE.DirectionalLight(col('#ffdcee'), 0.45);
+  fill.position.set(-20, 12, 12);
+  scene.add(fill);
+  var rim = new THREE.DirectionalLight(col('#d2ecff'), 0.75);
+  rim.position.set(-8, 18, -24);
+  scene.add(rim);
+
+  var shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ color: col('#1e2450'), opacity: 0.17 }));
+  shadowPlane.rotation.x = -Math.PI / 2;
+  shadowPlane.receiveShadow = true;
+  scene.add(shadowPlane);
+
+  /* ---------- materials ---------- */
+  function soft(hex, rough) { return new THREE.MeshStandardMaterial({ color: col(hex), roughness: rough, metalness: 0 }); }
+  function candy(hex, rough, coat) { return new THREE.MeshPhysicalMaterial({ color: col(hex), roughness: rough, metalness: 0, clearcoat: coat, clearcoatRoughness: 0.18 }); }
+  var M = {
+    head: candy('#86c9f0', 0.36, 0.5),
+    white: candy('#fbfaff', 0.42, 0.35),
+    pink: candy('#f49ac4', 0.38, 0.45),
+    lavender: soft('#b9a3f5', 0.5),
+    belt: soft('#6a4bc4', 0.8),
+    sky: candy('#86c9f0', 0.4, 0.3),
+    clip: new THREE.MeshStandardMaterial({ color: col('#8e63ec'), roughness: 0.28, metalness: 0.45 }),
+    metal: new THREE.MeshStandardMaterial({ color: col('#d8d6e4'), roughness: 0.22, metalness: 1 }),
+    gold: new THREE.MeshStandardMaterial({ color: col('#dcb45a'), roughness: 0.25, metalness: 1 }),
+    dark: soft('#1b1934', 0.6)
+  };
+
+  /* ---------- geometry helpers ---------- */
+  function add(parent, geo, mat, x, y, z, shadow) {
+    var m = new THREE.Mesh(geo, mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    if (shadow !== false) { m.castShadow = true; m.receiveShadow = true; }
+    parent.add(m);
+    return m;
+  }
+  function roundedBox(w, h, d, r, seg) {
+    var geo = new THREE.BoxGeometry(w, h, d, seg, seg, seg);
+    var pos = geo.attributes.position, nor = geo.attributes.normal;
+    var hx = w / 2 - r, hy = h / 2 - r, hz = d / 2 - r;
+    var v = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
+    for (var i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      c.set(clamp(v.x, -hx, hx), clamp(v.y, -hy, hy), clamp(v.z, -hz, hz));
+      n.subVectors(v, c);
+      if (n.lengthSq() < 1e-12) n.fromBufferAttribute(nor, i); else n.normalize();
+      v.copy(c).addScaledVector(n, r);
+      pos.setXYZ(i, v.x, v.y, v.z);
+      nor.setXYZ(i, n.x, n.y, n.z);
+    }
+    pos.needsUpdate = true; nor.needsUpdate = true;
+    return geo;
+  }
+  function roundedCylinder(r, h, rr, seg) {
+    var pts = [V2(0, -h / 2)], n = 6, i, a;
+    for (i = 0; i <= n; i++) { a = -Math.PI / 2 + (i / n) * Math.PI / 2; pts.push(V2(r - rr + rr * Math.cos(a), -h / 2 + rr + rr * Math.sin(a))); }
+    for (i = 0; i <= n; i++) { a = (i / n) * Math.PI / 2; pts.push(V2(r - rr + rr * Math.cos(a), h / 2 - rr + rr * Math.sin(a))); }
+    pts.push(V2(0, h / 2));
+    return new THREE.LatheGeometry(pts, seg || 40);
+  }
+  // Smooth the normals of extruded shapes across gentle bends, keeping hard edges hard.
+  function smoothNormals(geo, maxAngleDeg) {
+    if (geo.index) geo = geo.toNonIndexed();
+    var pos = geo.attributes.position, count = pos.count, limit = Math.cos((maxAngleDeg || 50) * Math.PI / 180);
+    var faceN = new Float32Array(count * 3), groups = {}, keys = new Array(count);
+    var a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3();
+    var i, k;
+    for (i = 0; i < count; i += 3) {
+      a.fromBufferAttribute(pos, i); b.fromBufferAttribute(pos, i + 1); c.fromBufferAttribute(pos, i + 2);
+      e1.subVectors(b, a); e2.subVectors(c, a); e1.cross(e2);
+      for (k = 0; k < 3; k++) { faceN[(i + k) * 3] = e1.x; faceN[(i + k) * 3 + 1] = e1.y; faceN[(i + k) * 3 + 2] = e1.z; }
+    }
+    for (i = 0; i < count; i++) {
+      var key = Math.round(pos.getX(i) * 1e4) + '_' + Math.round(pos.getY(i) * 1e4) + '_' + Math.round(pos.getZ(i) * 1e4);
+      keys[i] = key;
+      (groups[key] || (groups[key] = [])).push(i);
+    }
+    var out = new Float32Array(count * 3), own = new THREE.Vector3(), other = new THREE.Vector3(), sum = new THREE.Vector3();
+    for (i = 0; i < count; i++) {
+      own.set(faceN[i * 3], faceN[i * 3 + 1], faceN[i * 3 + 2]).normalize();
+      sum.set(0, 0, 0);
+      var list = groups[keys[i]];
+      for (k = 0; k < list.length; k++) {
+        var j = list[k];
+        other.set(faceN[j * 3], faceN[j * 3 + 1], faceN[j * 3 + 2]);
+        var len = other.length();
+        if (len > 0 && own.dot(other) / len >= limit) sum.add(other);
+      }
+      if (sum.lengthSq() < 1e-16) sum.copy(own);
+      sum.normalize();
+      out[i * 3] = sum.x; out[i * 3 + 1] = sum.y; out[i * 3 + 2] = sum.z;
+    }
+    geo.setAttribute('normal', new THREE.BufferAttribute(out, 3));
+    return geo;
+  }
+  // Rounded triangle outline around three wheel centres (counter-clockwise), used for the tracks.
+  function triOutline(pts, R) {
+    var n = pts.length, normals = [], segs = [], total = 0, i;
+    for (i = 0; i < n; i++) {
+      var a = pts[i], b = pts[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+      normals.push([dy / L, -dx / L]);
+    }
+    for (i = 0; i < n; i++) {
+      var j = (i + 1) % n, nb = normals[i], nn = normals[j];
+      var p0 = [pts[i][0] + R * nb[0], pts[i][1] + R * nb[1]], p1 = [pts[j][0] + R * nb[0], pts[j][1] + R * nb[1]];
+      var len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+      segs.push({ line: true, p0: p0, p1: p1, n: nb, len: len }); total += len;
+      var a0 = Math.atan2(nb[1], nb[0]), a1 = Math.atan2(nn[1], nn[0]);
+      while (a1 < a0) a1 += Math.PI * 2;
+      segs.push({ line: false, c: pts[j], a0: a0, a1: a1, R: R, len: (a1 - a0) * R }); total += (a1 - a0) * R;
+    }
+    return { segs: segs, total: total };
+  }
+  function triShape(target, pts, R) {
+    var o = triOutline(pts, R);
+    target.moveTo(o.segs[0].p0[0], o.segs[0].p0[1]);
+    o.segs.forEach(function (g) {
+      if (g.line) target.lineTo(g.p1[0], g.p1[1]);
+      else target.absarc(g.c[0], g.c[1], g.R, g.a0, g.a1, false);
+    });
+    return target;
+  }
+  function sampleOutline(o, s, out) {
+    s = ((s % o.total) + o.total) % o.total;
+    for (var i = 0; i < o.segs.length; i++) {
+      var g = o.segs[i];
+      if (s <= g.len || i === o.segs.length - 1) {
+        if (g.line) {
+          var f = g.len > 0 ? s / g.len : 0;
+          out.u = g.p0[0] + (g.p1[0] - g.p0[0]) * f; out.v = g.p0[1] + (g.p1[1] - g.p0[1]) * f; out.nu = g.n[0]; out.nv = g.n[1];
+        } else {
+          var a = g.a0 + s / g.R;
+          out.u = g.c[0] + Math.cos(a) * g.R; out.v = g.c[1] + Math.sin(a) * g.R; out.nu = Math.cos(a); out.nv = Math.sin(a);
+        }
+        return;
+      }
+      s -= g.len;
+    }
+  }
+
+  /* ---------- round colour face ---------- */
+  var FS = 480;
+  var faceCanvas = document.createElement('canvas');
+  faceCanvas.width = faceCanvas.height = FS;
+  var fx = faceCanvas.getContext('2d');
+  var faceTex = new THREE.CanvasTexture(faceCanvas);
+  faceTex.encoding = THREE.sRGBEncoding;
+  faceTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  var FC = {
+    iris1: '#7fdcff', iris2: '#b49bff', pupil: '#170d33', glow: 'rgba(120, 210, 255, 0.85)',
+    line: '#8fe0ff', pink: '#ff9fcf', pinkDeep: '#ff5fa8', mouthIn: '#3a1540', brow: '#a8e2ff', tear: '#9fe6ff'
+  };
+  var FONT = '800 40px "Baloo 2", "Arial Rounded MT Bold", sans-serif';
+
+  var BASE = { eyes: 'anime', eyeL: null, eyeR: null, open: 1, scaleL: 1, scaleR: 1, pscale: 1, px: null, py: null, browL: 0, browR: 0, tilt: 0, browShow: 0, mouth: 'smile', mopen: 0.3, mw: 1, mx: 0, dy: 0, blush: 0.25, tremble: 0, overlay: null, noBlink: false };
+  var EXPR = {
+    boot: { open: 0, overlay: 'twinkle', noBlink: true, blush: 0 },
+    look: {},
+    humming: { eyes: 'rest', mouth: 'o', mopen: 0.25, blush: 0.45, overlay: 'notes', noBlink: true },
+    curious: { scaleL: 1.1, scaleR: 0.84, browL: 1, browR: 0.1, browShow: 1, mouth: 'o', mopen: 0.15, mx: 8, px: 0.55, py: -0.45, overlay: 'question', blush: 0.1 },
+    sparkle: { eyes: 'star', scaleL: 1.06, scaleR: 1.06, mouth: 'open', mopen: 0.6, blush: 0.55, overlay: 'twinkle', noBlink: true },
+    shy: { open: 0.8, px: -0.75, py: 0.7, tilt: 1, browShow: 0.9, mouth: 'wavy', mw: 0.55, blush: 1 },
+    sleepy: { open: 0.3, py: 0.6, mouth: 'tiny', blush: 0.2, overlay: 'bubble', noBlink: true },
+    startled: { scaleL: 1.22, scaleR: 1.22, pscale: 0.38, browL: 1, browR: 1, browShow: 1, mouth: 'o', mopen: 0.55, overlay: 'exclaim', noBlink: true, blush: 0 },
+    wink: { eyeL: 'wink', mouth: 'tongue', blush: 0.7, overlay: 'twinkle', noBlink: true },
+    dizzy: { eyes: 'googly', mouth: 'wavy', overlay: 'orbit', noBlink: true, blush: 0 },
+    ah1: { open: 0.62, py: -0.75, browL: 0.8, browR: 0.8, browShow: 1, mouth: 'o', mopen: 0.3, tremble: 1, noBlink: true, blush: 0.1 },
+    ah2: { open: 0.4, py: -0.85, browL: 1, browR: 1, browShow: 1, mouth: 'o', mopen: 0.75, tremble: 2.2, noBlink: true, blush: 0.1 },
+    achoo: { eyes: 'squeeze', mouth: 'open', mopen: 1, mw: 1.2, dy: 7, overlay: 'burst', noBlink: true, blush: 0 },
+    sniff: { open: 0.86, pscale: 1.12, mouth: 'smile', mopen: 0.1, mw: 0.6, blush: 0.55, overlay: 'tears' },
+    wee: { eyes: 'star', mouth: 'open', mopen: 0.85, blush: 0.6, overlay: 'hearts', noBlink: true },
+    relief: { eyes: 'rest', mouth: 'smile', mopen: 0.2, blush: 0.4, overlay: 'puff', noBlink: true }
+  };
+  var NUM = ['open', 'scaleL', 'scaleR', 'pscale', 'browL', 'browR', 'tilt', 'browShow', 'mopen', 'mw', 'mx', 'dy', 'blush', 'tremble'];
+  var F = { px: 0, py: 0 }, FT = {};
+  function faceTarget(name, snap) {
+    var e = EXPR[name] || {};
+    for (var k in BASE) FT[k] = (k in e) ? e[k] : BASE[k];
+    ['eyes', 'eyeL', 'eyeR', 'mouth', 'overlay', 'noBlink'].forEach(function (k) { F[k] = FT[k]; });
+    if (snap) NUM.forEach(function (k) { F[k] = FT[k]; });
+  }
+
+  function drawStar(g, x, y, R, r, rot, color) {
+    g.fillStyle = color;
+    g.beginPath();
+    for (var i = 0; i < 8; i++) {
+      var a = rot + i * Math.PI / 4, rad = i % 2 ? r : R;
+      if (i) g.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad); else g.moveTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad);
+    }
+    g.closePath(); g.fill();
+  }
+  function drawHeart(g, x, y, s, color) {
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(x, y + s * 0.35);
+    g.bezierCurveTo(x - s, y - s * 0.3, x - s * 0.5, y - s, x, y - s * 0.45);
+    g.bezierCurveTo(x + s * 0.5, y - s, x + s, y - s * 0.3, x, y + s * 0.35);
+    g.fill();
+  }
+  function drawNote(g, x, y, color) {
+    g.fillStyle = color; g.strokeStyle = color; g.lineWidth = 2.6; g.lineCap = 'round';
+    g.beginPath(); g.ellipse(x, y, 5.5, 4.2, -0.4, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(x + 4.6, y - 1); g.lineTo(x + 4.6, y - 19); g.quadraticCurveTo(x + 10, y - 16, x + 12, y - 10); g.stroke();
+  }
+  function drawTear(g, x, y, s) {
+    g.fillStyle = FC.tear;
+    g.beginPath(); g.moveTo(x, y - s * 1.7); g.quadraticCurveTo(x + s * 1.1, y, x, y + s); g.quadraticCurveTo(x - s * 1.1, y, x, y - s * 1.7); g.fill();
+  }
+
+  function drawEye(g, cx, cy, side, style, open, sc, t, ft) {
+    var rx = 30 * sc, ry = 37 * sc;
+    g.save();
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.shadowColor = FC.glow; g.shadowBlur = 10; g.strokeStyle = FC.line; g.lineWidth = 5;
+    if (style === 'rest' || style === 'wink') {
+      g.beginPath(); g.moveTo(cx - rx * 0.85, cy + 2); g.quadraticCurveTo(cx, cy + ry * 0.62, cx + rx * 0.85, cy + 2); g.stroke();
+      if (style === 'wink') {
+        g.lineWidth = 3;
+        for (var l = 0; l < 3; l++) {
+          var lx = cx + (l - 1) * rx * 0.45, ly = cy + ry * 0.26 + (l === 1 ? 2 : 0);
+          g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + (l - 1) * 3, ly + 7); g.stroke();
+        }
+      }
+      g.restore(); return;
+    }
+    if (style === 'squeeze') {
+      g.beginPath(); g.moveTo(cx - rx, cy + 2);
+      for (var s = 1; s <= 4; s++) g.lineTo(cx - rx + s * rx / 2, cy + (s % 2 ? -7 : 2));
+      g.stroke();
+      g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(cx + side * (rx + 5), cy - 12); g.lineTo(cx + side * (rx + 13), cy - 19);
+      g.moveTo(cx + side * (rx + 7), cy + 1); g.lineTo(cx + side * (rx + 16), cy + 1);
+      g.stroke();
+      g.restore(); return;
+    }
+    if (style === 'googly') {
+      var R = 32 * sc;
+      g.shadowColor = 'rgba(200, 230, 255, 0.7)';
+      g.fillStyle = '#eef8ff';
+      g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
+      g.shadowBlur = 0; g.lineWidth = 2.5; g.stroke();
+      var ang = ft * (side < 0 ? 9 : -11) + side;
+      var pr = 13 * sc, pd = R - pr - 3;
+      var gx = cx + Math.cos(ang) * pd, gy = cy + Math.sin(ang) * pd;
+      g.fillStyle = FC.pupil; g.beginPath(); g.arc(gx, gy, pr, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(gx - 3.5, gy - 3.5, 3, 0, Math.PI * 2); g.fill();
+      g.restore(); return;
+    }
+    // anime and star eyes
+    if (open < 0.12) {
+      g.beginPath(); g.moveTo(cx - rx * 0.9, cy + ry * 0.35); g.quadraticCurveTo(cx, cy + ry * 0.5, cx + rx * 0.9, cy + ry * 0.35); g.stroke();
+      g.restore(); return;
+    }
+    var lidY = cy - ry + 1.35 * ry * (1 - open);
+    g.beginPath(); g.rect(cx - rx - 30, lidY, rx * 2 + 60, ry * 2 + 60); g.clip();
+    var grad = g.createLinearGradient(0, cy - ry, 0, cy + ry);
+    grad.addColorStop(0, FC.iris1); grad.addColorStop(1, FC.iris2);
+    g.shadowBlur = 14; g.fillStyle = grad;
+    g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+    g.shadowBlur = 0;
+    g.beginPath(); g.ellipse(cx, cy, rx - 0.5, ry - 0.5, 0, 0, Math.PI * 2); g.clip();
+    var ppx = cx + F.px * rx * 0.38, ppy = cy + F.py * ry * 0.3 + ry * 0.08;
+    var prx = 16 * sc * F.pscale, pry = 20 * sc * F.pscale;
+    g.fillStyle = FC.pupil;
+    g.beginPath(); g.ellipse(ppx, ppy, prx, pry, 0, 0, Math.PI * 2); g.fill();
+    if (style === 'star') {
+      var tw = 0.85 + 0.25 * Math.sin(t * 7 + side);
+      drawStar(g, ppx, ppy, 12.5 * sc * tw, 4.2 * sc * tw, t * 0.8 * side, '#ffffff');
+      drawStar(g, ppx + rx * 0.45, ppy - ry * 0.48, 5 * sc, 1.8 * sc, -t * 1.3, '#ffe3f2');
+    } else {
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.ellipse(ppx - prx * 0.42, ppy - pry * 0.4, 6.5 * sc, 8.5 * sc, -0.3, 0, Math.PI * 2); g.fill();
+      g.globalAlpha = 0.9;
+      g.beginPath(); g.arc(ppx + prx * 0.5, ppy + pry * 0.45, 3 * sc, 0, Math.PI * 2); g.fill();
+      g.globalAlpha = 1;
+    }
+    g.restore();
+    if (open < 0.97) {
+      var dl = (lidY - cy) / ry, half = rx * Math.sqrt(Math.max(0, 1 - dl * dl));
+      g.save();
+      g.lineCap = 'round'; g.strokeStyle = FC.line; g.lineWidth = 3.5; g.shadowColor = FC.glow; g.shadowBlur = 8;
+      g.beginPath(); g.moveTo(cx - half, lidY); g.quadraticCurveTo(cx, lidY + 3, cx + half, lidY); g.stroke();
+      g.restore();
+    }
+  }
+  function drawBrows(g, ox, oy) {
+    g.save();
+    g.globalAlpha = clamp(F.browShow, 0, 1);
+    g.strokeStyle = FC.brow; g.lineWidth = 4.5; g.lineCap = 'round'; g.shadowColor = FC.glow; g.shadowBlur = 8;
+    [-1, 1].forEach(function (side) {
+      var cx = 120 + side * 50 + ox, sc = side < 0 ? F.scaleL : F.scaleR, lift = side < 0 ? F.browL : F.browR;
+      var by = 104 + oy - 37 * sc - 11 - lift * 8;
+      var xIn = cx - side * 15, xOut = cx + side * 15;
+      g.beginPath(); g.moveTo(xOut, by + F.tilt * 2); g.quadraticCurveTo(cx, by - 5, xIn, by - F.tilt * 5); g.stroke();
+    });
+    g.restore();
+  }
+  function drawBlush(g, ox, oy) {
+    g.save();
+    g.globalAlpha = clamp(F.blush, 0, 1);
+    [-1, 1].forEach(function (side) {
+      var bx = 120 + side * 74 + ox * 0.8, by = 150 + oy;
+      var grd = g.createRadialGradient(bx, by, 1, bx, by, 17);
+      grd.addColorStop(0, 'rgba(255, 130, 190, 0.9)');
+      grd.addColorStop(1, 'rgba(255, 130, 190, 0)');
+      g.fillStyle = grd;
+      g.beginPath(); g.ellipse(bx, by, 18, 10, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(255, 238, 247, 0.9)'; g.lineWidth = 2; g.lineCap = 'round';
+      for (var i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(bx + i * 6 - 2, by + 4); g.lineTo(bx + i * 6 + 2, by - 4); g.stroke(); }
+    });
+    g.restore();
+  }
+  function drawMouth(g, mx, my, ft) {
+    var w = 26 * F.mw, o = F.mopen;
+    g.save();
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.shadowColor = 'rgba(255, 140, 200, 0.6)'; g.shadowBlur = 8;
+    g.strokeStyle = FC.pink;
+    switch (F.mouth) {
+      case 'smile':
+        g.lineWidth = 4;
+        g.beginPath(); g.moveTo(mx - w / 2, my); g.quadraticCurveTo(mx, my + 5 + 10 * o, mx + w / 2, my); g.stroke();
+        break;
+      case 'tiny':
+        g.lineWidth = 3.5;
+        g.beginPath(); g.moveTo(mx - 5, my); g.quadraticCurveTo(mx, my + 4, mx + 5, my); g.stroke();
+        break;
+      case 'open': {
+        var d = 10 + 16 * o;
+        var mouthPath = function () {
+          g.beginPath(); g.moveTo(mx - w / 2, my); g.lineTo(mx + w / 2, my);
+          g.quadraticCurveTo(mx + w / 2, my + d * 1.1, mx, my + d); g.quadraticCurveTo(mx - w / 2, my + d * 1.1, mx - w / 2, my); g.closePath();
+        };
+        mouthPath(); g.fillStyle = FC.mouthIn; g.fill();
+        g.save(); mouthPath(); g.clip(); g.shadowBlur = 0; g.fillStyle = FC.pinkDeep;
+        g.beginPath(); g.ellipse(mx, my + d * 0.95, w * 0.3, d * 0.45, 0, 0, Math.PI * 2); g.fill(); g.restore();
+        mouthPath(); g.lineWidth = 3.2; g.stroke();
+        break;
+      }
+      case 'o': {
+        var rw = 4 + 6 * o, rh = 5 + 8 * o;
+        if (F.overlay === 'notes') { var pul = 0.8 + 0.25 * Math.sin(ft * 6); rw *= pul; rh *= pul; }
+        g.fillStyle = FC.mouthIn;
+        g.beginPath(); g.ellipse(mx, my + 3, rw, rh, 0, 0, Math.PI * 2); g.fill();
+        g.lineWidth = 3.2; g.stroke();
+        break;
+      }
+      case 'tongue':
+        g.fillStyle = FC.pinkDeep;
+        g.beginPath(); g.ellipse(mx + 4, my + 7, 5.5, 7, 0.15, 0, Math.PI * 2); g.fill();
+        g.lineWidth = 4;
+        g.beginPath(); g.moveTo(mx - w / 2, my); g.quadraticCurveTo(mx, my + 8, mx + w / 2, my - 1); g.stroke();
+        break;
+      case 'wavy':
+        g.lineWidth = 3.5; g.beginPath();
+        for (var i = 0; i <= 24; i++) {
+          var u = i / 24, x = mx - w / 2 + u * w, y = my + 2 + Math.sin(u * Math.PI * 3 + ft * 8) * 2.8;
+          if (i) g.lineTo(x, y); else g.moveTo(x, y);
+        }
+        g.stroke();
+        break;
+    }
+    g.restore();
+  }
+  function drawOverlay(g, kind, t, ft, ox, oy) {
+    var i, ph, x, y;
+    g.save();
+    g.lineCap = 'round';
+    switch (kind) {
+      case 'question':
+        g.font = FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.shadowColor = 'rgba(255, 150, 210, 0.8)'; g.shadowBlur = 10; g.fillStyle = '#ffc2e2';
+        g.globalAlpha = Math.min(1, ft * 3);
+        g.fillText('?', 190, 60 + Math.sin(ft * 4) * 3);
+        break;
+      case 'exclaim': {
+        var pop = 1 + Math.max(0, 0.35 - ft) * 1.6;
+        g.translate(188, 62); g.scale(pop, pop);
+        g.font = FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.shadowColor = 'rgba(255, 150, 210, 0.8)'; g.shadowBlur = 10; g.fillStyle = '#ffc2e2';
+        g.fillText('!', 0, 0);
+        g.strokeStyle = FC.line; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(-22, -20); g.lineTo(-30, -28); g.moveTo(20, -22); g.lineTo(27, -31); g.moveTo(-26, 2); g.lineTo(-36, 2); g.stroke();
+        break;
+      }
+      case 'notes':
+        for (i = 0; i < 3; i++) {
+          ph = (ft * 0.42 + i / 3) % 1;
+          x = 168 + i * 8 + Math.sin((ph + i) * 6) * 7; y = 160 - ph * 112;
+          g.globalAlpha = Math.sin(ph * Math.PI);
+          g.shadowColor = FC.glow; g.shadowBlur = 8;
+          drawNote(g, x, y, i % 2 ? FC.pink : FC.line);
+        }
+        break;
+      case 'hearts': {
+        var hx = [42, 198, 64, 178];
+        for (i = 0; i < 4; i++) {
+          ph = (ft * 0.5 + i * 0.27) % 1;
+          x = hx[i] + Math.sin(ph * 9 + i) * 6; y = 200 - ph * 150;
+          g.globalAlpha = Math.sin(ph * Math.PI);
+          g.shadowColor = 'rgba(255, 130, 190, 0.8)'; g.shadowBlur = 8;
+          drawHeart(g, x, y, 8 + (i % 2) * 3, i % 2 ? FC.pink : FC.pinkDeep);
+        }
+        break;
+      }
+      case 'orbit':
+        for (i = 0; i < 3; i++) {
+          var a = ft * 4.2 + i * Math.PI * 2 / 3;
+          x = 120 + Math.cos(a) * 64 + ox; y = 54 + Math.sin(a) * 13 + oy;
+          g.globalAlpha = 0.65 + 0.35 * Math.sin(a);
+          g.shadowColor = FC.glow; g.shadowBlur = 8;
+          drawStar(g, x, y, 8, 3, ft * 3, i === 1 ? FC.pink : '#fff4b8');
+        }
+        break;
+      case 'bubble': {
+        var grow = 0.5 - 0.5 * Math.cos(ft * 1.5);
+        var r = 3 + 13 * grow;
+        x = 138 + r * 0.7 + ox; y = 168 - r * 0.25 + oy;
+        g.fillStyle = 'rgba(160, 225, 255, 0.2)'; g.strokeStyle = 'rgba(160, 225, 255, 0.95)'; g.lineWidth = 2;
+        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.strokeStyle = 'rgba(255, 255, 255, 0.9)'; g.lineWidth = 2;
+        g.beginPath(); g.arc(x, y, r * 0.62, -2.4, -1.5); g.stroke();
+        break;
+      }
+      case 'burst': {
+        var k = Math.min(1, ft / 0.35), fade = Math.max(0, 1 - ft / 0.9);
+        g.globalAlpha = fade; g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.shadowColor = FC.glow; g.shadowBlur = 8;
+        for (i = 0; i < 12; i++) {
+          var b = i / 12 * Math.PI * 2, r0 = 24 + 22 * k, r1 = r0 + 10 + 10 * k;
+          g.beginPath();
+          g.moveTo(120 + Math.cos(b) * r0, 172 + oy + Math.sin(b) * r0 * 0.75);
+          g.lineTo(120 + Math.cos(b) * r1, 172 + oy + Math.sin(b) * r1 * 0.75);
+          g.stroke();
+        }
+        g.fillStyle = FC.tear;
+        for (i = 0; i < 9; i++) {
+          var c = i / 9 * Math.PI * 2 + 0.3, rr = 30 + 70 * k;
+          g.beginPath(); g.arc(120 + Math.cos(c) * rr, 172 + oy + Math.sin(c) * rr * 0.7, 3.2, 0, Math.PI * 2); g.fill();
+        }
+        break;
+      }
+      case 'tears':
+        [-1, 1].forEach(function (side) {
+          var p = (ft * 0.6 + (side > 0 ? 0.5 : 0)) % 1;
+          g.globalAlpha = 1 - p;
+          drawTear(g, 120 + side * 76 + ox, 118 + p * 30 + oy, 5);
+        });
+        break;
+      case 'twinkle': {
+        var spots = [[40, 62], [202, 72], [34, 168], [206, 160], [120, 28]];
+        for (i = 0; i < spots.length; i++) {
+          var tw = 0.5 + 0.5 * Math.sin(ft * 5 + i * 1.7);
+          g.globalAlpha = tw;
+          g.shadowColor = FC.glow; g.shadowBlur = 8;
+          drawStar(g, spots[i][0], spots[i][1], 3 + 5 * tw, 1.4 + 1.2 * tw, 0, i % 2 ? '#ffe3f2' : '#e6f8ff');
+        }
+        break;
+      }
+      case 'puff': {
+        var q = (ft % 2.2) / 2.2;
+        x = 146 + q * 48; y = 168 - q * 22;
+        g.globalAlpha = 1 - q;
+        g.fillStyle = 'rgba(200, 235, 255, 0.85)';
+        var pr = 4 + 6 * q;
+        g.beginPath(); g.arc(x, y, pr, 0, Math.PI * 2); g.arc(x + pr * 1.1, y - pr * 0.4, pr * 0.8, 0, Math.PI * 2); g.arc(x + pr * 0.4, y - pr * 0.9, pr * 0.7, 0, Math.PI * 2); g.fill();
+        break;
+      }
+    }
+    g.restore();
+  }
+  function blinkAmount(t) {
+    var b = t - S.blinkAt;
+    if (b < 0 || b > 0.22) return 1;
+    return Math.abs(1 - 2 * (b / 0.22)) * 0.95 + 0.05;
+  }
+  function drawFace(t) {
+    var g = fx, ft = t - S.faceT0;
+    g.setTransform(FS / 240, 0, 0, FS / 240, 0, 0);
+    g.globalAlpha = 1; g.shadowBlur = 0;
+    var bg = g.createRadialGradient(120, 100, 8, 120, 120, 126);
+    bg.addColorStop(0, '#2b1d55'); bg.addColorStop(0.7, '#170f33'); bg.addColorStop(1, '#0b0719');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 240, 240);
+    g.strokeStyle = 'rgba(150, 190, 255, 0.05)'; g.lineWidth = 1;
+    for (var r = 30; r < 120; r += 14) { g.beginPath(); g.arc(120, 120, r, 0, Math.PI * 2); g.stroke(); }
+    var jx = F.tremble ? (Math.sin(t * 61) * 0.9 + Math.sin(t * 37) * 0.6) * F.tremble : 0;
+    var ox = jx + S.lookX * 2.2, oy = F.dy;
+    var open = F.open * (F.noBlink ? 1 : blinkAmount(t));
+    drawEye(g, 70 + ox, 104 + oy, -1, F.eyeL || F.eyes, open, F.scaleL, t, ft);
+    drawEye(g, 170 + ox, 104 + oy, 1, F.eyeR || F.eyes, open, F.scaleR, t, ft);
+    if (F.browShow > 0.02) drawBrows(g, ox, oy);
+    if (F.blush > 0.02) drawBlush(g, ox, oy);
+    drawMouth(g, 120 + F.mx + ox * 0.6, 168 + oy, ft);
+    if (F.overlay) drawOverlay(g, F.overlay, t, ft, ox, oy);
+    faceTex.needsUpdate = true;
+  }
+
+  /* ---------- robot ---------- */
+  var robot = new THREE.Group();
+  scene.add(robot);
+  var body = new THREE.Group();
+  robot.add(body);
+
+  (function contactShadow() {
+    var c = document.createElement('canvas'); c.width = c.height = 256;
+    var g = c.getContext('2d');
+    var gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(30, 36, 80, 0.5)');
+    gr.addColorStop(0.45, 'rgba(30, 36, 80, 0.2)');
+    gr.addColorStop(1, 'rgba(30, 36, 80, 0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    var blob = new THREE.Mesh(new THREE.PlaneGeometry(9.5, 9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false }));
+    blob.rotation.x = -Math.PI / 2;
+    blob.position.y = 0.02;
+    blob.renderOrder = -1;
+    robot.add(blob);
+  })();
+
+  // Base: white puck with a lavender band
+  add(body, roundedCylinder(2.3, 1.6, 0.45, 64), M.white, 0, 1.35, 0);
+  var band = add(body, new THREE.TorusGeometry(2.3, 0.1, 12, 96), M.lavender, 0, 1.33, 0);
+  band.rotation.x = Math.PI / 2;
+
+  // Triangle tracks: purple belt with chevron lugs around a white housing with flower hubs
+  var TRI = [[-2.1, 0.79], [2.1, 0.79], [0, 2.02]];
+  var TRK = { Ro: 0.75, Ri: 0.5, W: 1.2, bevel: 0.06, grow: 0.04, x: 3.02 };
+  var beltShape = triShape(new THREE.Shape(), TRI, TRK.Ro);
+  beltShape.holes.push(triShape(new THREE.Path(), TRI, TRK.Ri));
+  var beltGeo = smoothNormals(new THREE.ExtrudeGeometry(beltShape, { depth: TRK.W - 2 * TRK.bevel, bevelEnabled: true, bevelThickness: TRK.bevel, bevelSize: TRK.grow, bevelSegments: 3, curveSegments: 20 }), 50);
+  beltGeo.translate(0, 0, -(TRK.W - 2 * TRK.bevel) / 2);
+  var housingGeo = smoothNormals(new THREE.ExtrudeGeometry(triShape(new THREE.Shape(), TRI, TRK.Ri - 0.1), { depth: 1.0, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 3, curveSegments: 20 }), 50);
+  housingGeo.translate(0, 0, -0.5);
+  var flower = new THREE.Shape();
+  for (var fi = 0; fi <= 60; fi++) {
+    var fa = fi / 60 * Math.PI * 2, fr = 0.34 + 0.08 * Math.cos(5 * fa);
+    if (fi) flower.lineTo(Math.cos(fa) * fr, Math.sin(fa) * fr); else flower.moveTo(Math.cos(fa) * fr, Math.sin(fa) * fr);
+  }
+  var flowerGeo = smoothNormals(new THREE.ExtrudeGeometry(flower, { depth: 0.07, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 }), 50);
+  var flowerDotGeo = roundedCylinder(0.11, 0.1, 0.04, 20);
+  var chev = new THREE.Shape();
+  chev.moveTo(-0.46, -0.08); chev.lineTo(0, 0.1); chev.lineTo(0.46, -0.08); chev.lineTo(0.46, -0.22); chev.lineTo(0, -0.04); chev.lineTo(-0.46, -0.22); chev.closePath();
+  var chevGeo = new THREE.ExtrudeGeometry(chev, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 1 });
+  var outline = triOutline(TRI, TRK.Ro + TRK.grow - 0.015);
+  var CHEVRONS = Math.floor(outline.total / 0.5);
+  var axleGeo = roundedCylinder(0.34, 0.5, 0.08, 28);
+  [-1, 1].forEach(function (side) {
+    var x = side * TRK.x;
+    var belt = add(body, beltGeo, M.belt, x, 0, 0); belt.rotation.y = Math.PI / 2;
+    var housing = add(body, housingGeo, M.white, x, 0, 0); housing.rotation.y = Math.PI / 2;
+    TRI.forEach(function (p) {
+      var f = add(body, flowerGeo, M.pink, x + side * 0.54, p[1], -p[0]); f.rotation.y = side * Math.PI / 2;
+      var d = add(body, flowerDotGeo, M.white, x + side * 0.66, p[1], -p[0]); d.rotation.z = Math.PI / 2;
+    });
+    var axle = add(body, axleGeo, M.sky, side * 2.42, 1.35, 0); axle.rotation.z = Math.PI / 2;
+    var lugs = new THREE.InstancedMesh(chevGeo, M.lavender, CHEVRONS);
+    lugs.castShadow = true; lugs.receiveShadow = true;
+    var m4 = new THREE.Matrix4(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(), Z = new THREE.Vector3(), P = new THREE.Vector3(), sp = {};
+    for (var i = 0; i < CHEVRONS; i++) {
+      sampleOutline(outline, (i + 0.5) * outline.total / CHEVRONS, sp);
+      Y.set(0, -sp.nu, -sp.nv);
+      Z.set(0, sp.nv, -sp.nu);
+      P.set(x, sp.v, -sp.u);
+      m4.makeBasis(X, Y, Z).setPosition(P);
+      lugs.setMatrixAt(i, m4);
+    }
+    lugs.instanceMatrix.needsUpdate = true;
+    body.add(lugs);
+  });
+
+  // Flower cup that holds the head (turns with the pan servo)
+  var HEAD_R = 2.8, FACE_Z = 2.1, CUP_C = 3.45;
+  var pan = new THREE.Group();
+  pan.position.y = 2.1;
+  body.add(pan);
+  function cupGeometry() {
+    var R = HEAD_R + 0.04;
+    function innerR(y) { var d = CUP_C - y; return Math.sqrt(Math.max(0, R * R - d * d)); }
+    var pts = [V2(0, 0), V2(1.25, 0), V2(1.6, 0.08), V2(1.95, 0.32), V2(2.2, 0.7), V2(2.38, 1.1), V2(2.5, 1.5), V2(2.52, 1.62), V2(2.46, 1.72), V2(2.36, 1.75)];
+    [1.66, 1.5, 1.3, 1.1, 0.95, 0.8, 0.7].forEach(function (y) { pts.push(V2(innerR(y), y)); });
+    pts.push(V2(0.5, 0.62), V2(0, 0.62));
+    var geo = new THREE.LatheGeometry(pts, 120);
+    var pos = geo.attributes.position, v = new THREE.Vector3();
+    for (var i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      var f = smooth(1.15, 1.75, v.y);
+      if (f <= 0) continue;
+      var th = Math.atan2(v.z, v.x);
+      var petal = Math.pow(0.5 + 0.5 * Math.cos(6 * th), 1.4);
+      var dxz = Math.hypot(v.x, v.z), dy = v.y - CUP_C, L = Math.hypot(dxz, dy);
+      var alpha = Math.min(Math.atan2(dxz, -dy) + 0.36 * petal * f, 1.5);
+      var nh = L * Math.sin(alpha), ny = -L * Math.cos(alpha);
+      if (dxz > 1e-6) { v.x *= nh / dxz; v.z *= nh / dxz; }
+      v.y = CUP_C + ny;
+      pos.setXYZ(i, v.x, v.y, v.z);
+    }
+    geo.computeVertexNormals();
+    return geo;
+  }
+  add(pan, cupGeometry(), M.pink, 0, 0, 0);
+  var pinGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.14, 12);
+  [-0.22, 0, 0.22].forEach(function (x) { add(pan, pinGeo, M.gold, x, 0.68, 0.12, false); });
+  var magnetGeo = new THREE.CylinderGeometry(0.17, 0.17, 0.04, 20);
+  [-0.5, 0.5].forEach(function (x) { add(pan, magnetGeo, M.metal, x, 0.64, -0.12, false); });
+
+  var tilt = new THREE.Group();
+  tilt.position.y = CUP_C;
+  pan.add(tilt);
+  var headRoot = new THREE.Group();
+  tilt.add(headRoot);
+
+  // Head: ball with a flat round face on the front
+  function headGeometry() {
+    var R = HEAD_R, rf = 0.25, zc = FACE_Z - rf, dc = R - rf, rc = Math.sqrt(dc * dc - zc * zc), phiT = Math.atan2(rc, zc);
+    var pts = [], i;
+    for (i = 0; i <= 56; i++) { var phi = Math.PI - (Math.PI - phiT) * (i / 56); pts.push(V2(R * Math.sin(phi), R * Math.cos(phi))); }
+    for (i = 1; i <= 10; i++) { var a = phiT * (1 - i / 10); pts.push(V2(rc + rf * Math.sin(a), zc + rf * Math.cos(a))); }
+    pts.push(V2(rc * 0.66, FACE_Z), V2(rc * 0.33, FACE_Z), V2(0, FACE_Z));
+    var geo = new THREE.LatheGeometry(pts, 96);
+    geo.rotateX(Math.PI / 2);
+    return geo;
+  }
+  add(headRoot, headGeometry(), M.head, 0, 0, 0);
+  var screenMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: faceTex, roughness: 0.12, metalness: 0, toneMapped: false });
+  add(headRoot, new THREE.CircleGeometry(1.56, 72), screenMat, 0, 0, FACE_Z + 0.012, false);
+  add(headRoot, new THREE.TorusGeometry(1.64, 0.11, 16, 96), M.white, 0, 0, FACE_Z + 0.02);
+
+  // Speaker grille in the shape of a heart on the left side
+  (function heartGrille() {
+    var mats = [], up = new THREE.Vector3(0, 1, 0), n = new THREE.Vector3(), q = new THREE.Quaternion(), m4 = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
+    for (var gy = -6; gy <= 6; gy++) for (var gz = -6; gz <= 6; gz++) {
+      var u = gz * 0.155, v = gy * 0.155;
+      var hx = u / 0.62, hy = v / 0.62 - 0.1;
+      if (Math.pow(hx * hx + hy * hy - 1, 3) - hx * hx * hy * hy * hy > 0) continue;
+      var cy = v - 0.2, cz = u + 0.1, rr = HEAD_R * HEAD_R - cy * cy - cz * cz;
+      if (rr <= 0) continue;
+      p.set(-Math.sqrt(rr) + 0.012, cy, cz);
+      n.copy(p).normalize();
+      q.setFromUnitVectors(up, n);
+      mats.push(m4.clone().compose(p, q, one));
+    }
+    var holes = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.055, 0.055, 0.04, 10), M.dark, mats.length);
+    mats.forEach(function (m, i) { holes.setMatrixAt(i, m); });
+    holes.instanceMatrix.needsUpdate = true;
+    headRoot.add(holes);
+  })();
+
+  // Back: USB-C port, charge LED and power switch
+  add(headRoot, roundedBox(0.9, 0.32, 0.24, 0.12, 4), M.dark, 0, -0.9, -2.64, false);
+  var ledMat = new THREE.MeshBasicMaterial({ color: col('#ff9fcf'), toneMapped: false });
+  var ledOn = col('#ff9fcf');
+  add(headRoot, new THREE.SphereGeometry(0.08, 16, 12), ledMat, 0.72, -0.9, -2.55, false);
+  add(headRoot, roundedBox(0.62, 0.2, 0.14, 0.07, 3), M.dark, 0, 0.25, -2.78, false);
+  add(headRoot, roundedBox(0.22, 0.16, 0.12, 0.06, 3), M.white, -0.13, 0.25, -2.82, false);
+
+  // Top: fluted cap with a loop, split ring and a heart shaped clip
+  function capGeometry() {
+    var pts = [[0, -0.05], [0.8, -0.05], [0.84, 0.05], [0.76, 0.2], [0.56, 0.34], [0.36, 0.44], [0.3, 0.52], [0, 0.52]].map(function (p) { return V2(p[0], p[1]); });
+    var geo = new THREE.LatheGeometry(pts, 80);
+    var pos = geo.attributes.position;
+    for (var i = 0; i < pos.count; i++) {
+      var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), a = Math.atan2(z, x);
+      var f = 1 + 0.07 * Math.cos(10 * a) * clamp((y + 0.05) / 0.35, 0, 1);
+      pos.setXYZ(i, x * f, y, z * f);
+    }
+    geo.computeVertexNormals();
+    return geo;
+  }
+  add(headRoot, capGeometry(), M.pink, 0, 2.66, 0);
+  add(headRoot, new THREE.TorusGeometry(0.2, 0.075, 12, 32), M.pink, 0, 3.35, 0);
+  var keyPivot = new THREE.Group();
+  keyPivot.position.set(0, 3.35, 0);
+  headRoot.add(keyPivot);
+  var ring = add(keyPivot, new THREE.TorusGeometry(0.45, 0.065, 12, 40), M.metal, 0, 0.3, 0);
+  ring.rotation.y = Math.PI / 2;
+  var heartPts = [];
+  for (var hi = 0; hi < 72; hi++) {
+    var ht = hi / 72 * Math.PI * 2;
+    heartPts.push(new THREE.Vector3(16 * Math.pow(Math.sin(ht), 3) * 0.062, (13 * Math.cos(ht) - 5 * Math.cos(2 * ht) - 2 * Math.cos(3 * ht) - Math.cos(4 * ht)) * 0.062, 0));
+  }
+  add(keyPivot, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(heartPts, true, 'centripetal'), 180, 0.1, 10, true), M.clip, 0, 1.5, 0);
+  var KEY_REST = -1.05;
+
+  /* ---------- 10 cm ruler for scale ---------- */
+  (function ruler() {
+    var c = document.createElement('canvas'); c.width = 1100; c.height = 180;
+    var g = c.getContext('2d');
+    g.fillStyle = '#fde8f2'; g.fillRect(0, 0, 1100, 180);
+    g.strokeStyle = '#4b2fa8'; g.fillStyle = '#4b2fa8'; g.lineCap = 'butt';
+    for (var mm = 0; mm <= 100; mm++) {
+      var x = 50 + mm * 10, len = mm % 10 === 0 ? 62 : (mm % 5 === 0 ? 44 : 28);
+      g.lineWidth = mm % 10 === 0 ? 3.5 : 2.2;
+      g.beginPath(); g.moveTo(x, 0); g.lineTo(x, len); g.stroke();
+    }
+    g.font = '800 44px "Baloo 2", "Arial Rounded MT Bold", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (var cm = 0; cm <= 10; cm++) g.fillText(String(cm), 50 + cm * 100, 110);
+    g.font = '600 26px "Baloo 2", "Arial Rounded MT Bold", sans-serif';
+    g.fillText('cm', 1050, 150);
+    var tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    var m = new THREE.Mesh(roundedBox(11, 0.12, 1.8, 0.05, 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35, metalness: 0 }));
+    m.position.set(-0.9, 0.06, 5.0);
+    m.rotation.y = 0.3;
+    m.castShadow = true; m.receiveShadow = true;
+    scene.add(m);
+  })();
+
+  /* ---------- sound ---------- */
+  var AC = null, master = null, soundOn = true;
+  function audioCtx(create) {
+    if (!AC && create) {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      AC = new C();
+      master = AC.createGain();
+      master.gain.value = 0.9;
+      master.connect(AC.destination);
+    }
+    if (AC && create && AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function tone(a, o) {
+    var osc = a.createOscillator(), g = a.createGain(), now = a.currentTime + (o.t || 0), dur = o.dur || 0.2;
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(o.f0, now);
+    osc.frequency.exponentialRampToValueAtTime(o.f1 || o.f0, now + dur);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(o.vol || 0.1, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g); g.connect(master);
+    osc.start(now); osc.stop(now + dur + 0.05);
+  }
+  function noise(a, o) {
+    var dur = o.dur || 0.3, n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    var src = a.createBufferSource(); src.buffer = buf;
+    var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = o.q || 0.9;
+    var now = a.currentTime + (o.t || 0);
+    bp.frequency.setValueAtTime(o.f0, now);
+    bp.frequency.exponentialRampToValueAtTime(o.f1, now + dur);
+    var g = a.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(o.vol || 0.3, now + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    src.connect(bp); bp.connect(g); g.connect(master);
+    src.start(now); src.stop(now + dur + 0.05);
+  }
+  function hum(a, t, dur, f, vol, cutoff) {
+    var osc = a.createOscillator(), lp = a.createBiquadFilter(), g = a.createGain(), now = a.currentTime + t;
+    osc.type = 'sawtooth'; osc.frequency.value = f;
+    lp.type = 'lowpass'; lp.frequency.value = cutoff;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.04);
+    g.gain.setValueAtTime(vol, now + Math.max(0.05, dur - 0.08));
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(lp); lp.connect(g); g.connect(master);
+    osc.start(now); osc.stop(now + dur + 0.05);
+  }
+  var SFX = {
+    eek: function (a) { tone(a, { f0: 900, f1: 1700, dur: 0.12, vol: 0.1 }); tone(a, { f0: 1500, f1: 1100, t: 0.12, dur: 0.1, vol: 0.06 }); },
+    giggle: function (a) { for (var i = 0; i < 4; i++) tone(a, { f0: 820 + i * 90, f1: 1100 + i * 90, t: i * 0.09, dur: 0.07, type: 'triangle', vol: 0.06 }); },
+    dizzy: function (a) {
+      var osc = a.createOscillator(), lfo = a.createOscillator(), lg = a.createGain(), g = a.createGain(), now = a.currentTime;
+      osc.type = 'triangle'; osc.frequency.value = 460;
+      lfo.frequency.value = 7; lg.gain.value = 120;
+      lfo.connect(lg); lg.connect(osc.frequency);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.0);
+      osc.connect(g); g.connect(master);
+      osc.start(now); lfo.start(now); osc.stop(now + 1.05); lfo.stop(now + 1.05);
+      hum(a, 0, 0.7, 120, 0.035, 380);
+    },
+    ah: function (a, k) { tone(a, { f0: 420 + k * 80, f1: 560 + k * 140, dur: 0.36, type: 'triangle', vol: 0.09 }); },
+    achoo: function (a) {
+      noise(a, { dur: 0.4, f0: 4600, f1: 700, q: 0.8, vol: 0.5 });
+      tone(a, { f0: 900, f1: 260, dur: 0.2, type: 'square', vol: 0.03 });
+      hum(a, 0.05, 0.5, 118, 0.06, 420);
+    },
+    sniff: function (a) { noise(a, { dur: 0.12, f0: 2600, f1: 3800, q: 1.5, vol: 0.12 }); noise(a, { t: 0.16, dur: 0.12, f0: 2600, f1: 3800, q: 1.5, vol: 0.1 }); },
+    clack: function (a, up) {
+      if (up) { tone(a, { f0: 520, f1: 1040, dur: 0.16, vol: 0.07 }); tone(a, { f0: 780, f1: 1560, t: 0.12, dur: 0.16, vol: 0.05 }); }
+      else { tone(a, { f0: 700, f1: 350, dur: 0.14, vol: 0.07 }); noise(a, { t: 0.1, dur: 0.06, f0: 2500, f1: 1200, q: 2, vol: 0.12 }); }
+    }
+  };
+  function sfx(name, user, arg) {
+    if (!soundOn) return;
+    var a = audioCtx(user);
+    if (!a || (!user && a.state !== 'running')) return;
+    try { SFX[name](a, arg); } catch (e) { /* audio is optional */ }
+  }
+
+  /* ---------- behaviour state ---------- */
+  var S = {
+    t: 0,
+    face: 'boot', faceT0: 0, blinkAt: 3,
+    lookX: 0, lookY: 0, lookXT: 0, lookYT: 0,
+    yaw: 0, pitch: 0, yawT: 0, pitchT: 0, nextWander: 3.2,
+    busy: true, idleUntil: 0, idleIdx: 0,
+    squash: 0, squashV: 0,
+    shakeT: 0, vib: 0,
+    lift: 0, liftT: 0, attached: true,
+    key: 0, keyV: 0,
+    nextSneeze: 50 + Math.random() * 30
+  };
+  var IDLE = [['look', 7], ['humming', 4.5], ['look', 6], ['curious', 4], ['look', 5], ['sparkle', 3.4], ['look', 6], ['shy', 3.6], ['look', 5], ['sleepy', 6.5]];
+  var IDLE_STATUS = { look: 'looking around', humming: 'humming a tune', curious: 'hmm?', sparkle: 'so excited', shy: 'a little shy', sleepy: 'dozing off' };
+
+  var announceText = '';
+  function setStatus(text, announce) {
+    if (bubbleEl.textContent !== text) bubbleEl.textContent = text;
+    if (announce && announceText !== text) { announceText = text; announceEl.textContent = 'Robot: ' + text; }
+  }
+  function setFace(name, status, quiet) {
+    S.face = name; S.faceT0 = S.t;
+    faceTarget(name);
+    if (status) setStatus(status, !quiet);
+  }
+  function idleStatus(name) { return S.attached ? IDLE_STATUS[name] : 'keychain mode'; }
+
+  var timers = [];
+  function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function cancelTimeline() {
+    timers.forEach(clearTimeout); timers = [];
+    S.pitchT = 0; S.vib = 0;
+  }
+  function finish() {
+    S.busy = false;
+    setFace('look', idleStatus('look'), true);
+    S.idleUntil = S.t + 4;
+    S.pitchT = 0;
+  }
+
+  var detachBtn = document.getElementById('detachBtn');
+  var detachLabel = document.getElementById('detachLabel');
+
+  var ACTIONS = {
+    poke: function (user) {
+      sfx('eek', user);
+      setFace('startled', 'eek!');
+      S.squashV -= 3.2; S.keyV += 3;
+      later(650, function () { setFace('wink', 'hehe'); sfx('giggle', user); });
+      later(2300, finish);
+    },
+    shake: function (user) {
+      sfx('dizzy', user);
+      setFace('dizzy', 'whoa, dizzy');
+      S.shakeT = 1; S.keyV += 6;
+      later(2500, finish);
+    },
+    sneeze: function (user) {
+      S.yawT = S.yaw * 0.3; S.lookXT = 0;
+      setFace('ah1', 'ah...', !user); S.pitchT = -0.2; sfx('ah', user, 0);
+      later(650, function () { setFace('ah2', 'ah... ah...', !user); S.pitchT = -0.32; sfx('ah', user, 1); });
+      later(1350, function () {
+        setFace('achoo', 'choo!', !user); S.pitchT = 0.26; S.vib = 0.5; S.squashV -= 2.5; S.keyV += 7;
+        sfx('achoo', user);
+      });
+      later(2050, function () { setFace('sniff', 'sniff', !user); S.pitchT = 0; sfx('sniff', user); });
+      later(3600, finish);
+    }
+  };
+
+  function act(name, user) {
+    if (name === 'detach') { toggleDetach(user); return; }
+    cancelTimeline();
+    S.busy = true;
+    ACTIONS[name](user);
+  }
+  function toggleDetach(user) {
+    cancelTimeline();
+    S.busy = false;
+    S.attached = !S.attached;
+    S.liftT = S.attached ? 0 : 1;
+    S.yawT = 0; S.pitchT = 0; S.lookXT = 0; S.lookYT = 0;
+    sfx('clack', user, !S.attached);
+    detachLabel.textContent = S.attached ? 'Detach head' : 'Attach head';
+    detachBtn.setAttribute('aria-pressed', String(!S.attached));
+    setFace(S.attached ? 'relief' : 'wee', S.attached ? 'back home' : 'wheee, keychain mode');
+    S.idleUntil = S.t + 3.2;
+    S.keyV += 4;
+  }
+
+  /* ---------- camera ---------- */
+  var header = document.querySelector('.top');
+  var dockPanel = document.querySelector('.dock-panel');
+  var cam = { az: 0.85, el: 0.32, zoom: 1.12, taz: 0.4, tel: 0.26, tzoom: 1, rBase: 32, targetY: 4.4 };
+  if (reduceMotion) { cam.az = cam.taz; cam.el = cam.tel; cam.zoom = cam.tzoom; }
+  var view = { w: 1, h: 1, top: 0, bottom: 1 };
+  function resize() {
+    var w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    var topEdge = header.getBoundingClientRect().bottom;
+    var bottomEdge = dockPanel.getBoundingClientRect().top;
+    view.w = w; view.h = h; view.top = topEdge; view.bottom = bottomEdge;
+    var freeH = Math.max(160, bottomEdge - topEdge);
+    var f = clamp(freeH / h, 0.35, 1);
+    var fitH = 11 / (0.76 * 0.5359 * f);
+    var fitW = 8.6 / (0.84 * 0.5359 * (w / h));
+    cam.rBase = Math.max(fitH, fitW, 24);
+    var centerShift = (topEdge + bottomEdge) / 2 - h / 2;
+    camera.setViewOffset(w, h, 0, -centerShift, w, h);
+    camera.updateProjectionMatrix();
+  }
+  var camTarget = new THREE.Vector3();
+  function updateCamera(dt) {
+    var k = 1 - Math.exp(-dt * 7);
+    cam.az += (cam.taz - cam.az) * k;
+    cam.el += (cam.tel - cam.el) * k;
+    cam.zoom += (cam.tzoom - cam.zoom) * k;
+    var r = cam.rBase * cam.zoom * (1 + S.lift * 0.16);
+    camTarget.set(0, cam.targetY + S.lift * 2.3, 0.6);
+    camera.position.set(
+      camTarget.x + r * Math.cos(cam.el) * Math.sin(cam.az),
+      camTarget.y + r * Math.sin(cam.el),
+      camTarget.z + r * Math.cos(cam.el) * Math.cos(cam.az)
+    );
+    camera.lookAt(camTarget);
+  }
+
+  // Speech bubble that follows the head
+  var anchor = new THREE.Vector3();
+  function updateBubble() {
+    anchor.set(1.7, 2.6, 0.6);
+    headRoot.localToWorld(anchor);
+    anchor.project(camera);
+    var bw = bubbleEl.offsetWidth, bh = bubbleEl.offsetHeight;
+    var x = (anchor.x * 0.5 + 0.5) * view.w + 18;
+    var y = (-anchor.y * 0.5 + 0.5) * view.h - bh - 16;
+    x = clamp(x, 26, view.w - bw - 12);
+    y = clamp(y, view.top + 10, Math.max(view.top + 10, view.bottom - bh - 26));
+    bubbleEl.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+  }
+
+  /* ---------- pointer input ---------- */
+  var pointers = new Map(), drag = null, pinch = null;
+  var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  function hitRobot(x, y) {
+    var rect = canvas.getBoundingClientRect();
+    ndc.set(((x - rect.left) / rect.width) * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    return ray.intersectObject(body, true).length > 0;
+  }
+  function pinchDistance() {
+    var p = Array.from(pointers.values());
+    return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+  }
+  canvas.addEventListener('pointerdown', function (e) {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+    else if (pointers.size === 2) { pinch = { d: pinchDistance(), zoom: cam.tzoom }; drag = null; }
+    canvas.classList.add('dragging');
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    var p = pointers.get(e.pointerId);
+    if (!p) {
+      if (e.pointerType === 'mouse') canvas.classList.toggle('over', hitRobot(e.clientX, e.clientY));
+      return;
+    }
+    var dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.x = e.clientX; p.y = e.clientY;
+    if (pointers.size === 1 && drag) {
+      drag.moved += Math.abs(dx) + Math.abs(dy);
+      cam.taz -= dx * 0.0085;
+      cam.tel = clamp(cam.tel + dy * 0.006, -0.02, 1.05);
+    } else if (pointers.size === 2 && pinch) {
+      cam.tzoom = clamp(pinch.zoom * pinch.d / Math.max(pinchDistance(), 1), 0.55, 1.8);
+    }
+  });
+  function endPointer(e) {
+    if (!pointers.has(e.pointerId)) return;
+    var tap = pointers.size === 1 && drag && drag.moved < 8 && performance.now() - drag.t < 500 && e.type === 'pointerup';
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (pointers.size === 0) {
+      canvas.classList.remove('dragging');
+      if (tap && hitRobot(e.clientX, e.clientY)) act('poke', true);
+      drag = null;
+    }
+  }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var step = Math.sign(e.deltaY) * Math.min(Math.abs(e.deltaY), 120) * 0.0012;
+    cam.tzoom = clamp(cam.tzoom * (1 + step), 0.55, 1.8);
+  }, { passive: false });
+
+  /* ---------- buttons ---------- */
+  document.querySelectorAll('[data-act]').forEach(function (b) {
+    b.addEventListener('click', function () { act(b.getAttribute('data-act'), true); });
+  });
+  var soundBtn = document.getElementById('soundBtn');
+  soundBtn.addEventListener('click', function () {
+    soundOn = !soundOn;
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.setAttribute('aria-label', soundOn ? 'Sound on' : 'Sound off');
+    if (soundOn) audioCtx(true);
+  });
+
+  /* ---------- main loop ---------- */
+  function update(dt, t) {
+    if (S.face === 'boot') {
+      FT.open = smooth(0.25, 1.0, t - S.faceT0);
+      if (t - S.faceT0 > 1.4) {
+        setFace('sparkle', 'hi there!', true);
+        S.idleUntil = t + 2.4; S.busy = false;
+      }
+    }
+    if (!S.busy && t > S.idleUntil) {
+      var next = IDLE[S.idleIdx++ % IDLE.length];
+      setFace(next[0], idleStatus(next[0]), true);
+      S.idleUntil = t + next[1];
+    }
+    if (!S.busy && S.attached && !reduceMotion && t > S.nextWander && S.face !== 'boot') {
+      var sleepy = S.face === 'sleepy', curious = S.face === 'curious';
+      S.yawT = sleepy ? rand(-0.15, 0.15) : rand(-0.62, 0.62) * (curious ? 1.15 : 1);
+      S.pitchT = sleepy ? 0.16 : rand(-0.22, 0.14);
+      S.nextWander = t + (sleepy ? rand(3, 5) : rand(1.4, 3.6));
+    }
+    if (!S.busy) {
+      S.lookXT = clamp(S.yawT / 0.62 * 2, -2, 2);
+      S.lookYT = clamp(S.pitchT / 0.2, -1, 1);
+    }
+    if (t > S.blinkAt + 0.3) S.blinkAt = t + rand(2, 5.5);
+    if (!S.busy && !reduceMotion && t > S.nextSneeze) { S.nextSneeze = t + rand(45, 85); act('sneeze', false); }
+
+    S.yaw += (S.yawT - S.yaw) * (1 - Math.exp(-dt * 5));
+    S.pitch += (S.pitchT - S.pitch) * (1 - Math.exp(-dt * 7));
+    var kLook = 1 - Math.exp(-dt * 12);
+    S.lookX += (S.lookXT - S.lookX) * kLook;
+    S.lookY += (S.lookYT - S.lookY) * kLook;
+    pan.rotation.y = S.yaw;
+    tilt.rotation.x = S.pitch;
+
+    var kf = 1 - Math.exp(-dt * 10);
+    for (var i = 0; i < NUM.length; i++) F[NUM[i]] += (FT[NUM[i]] - F[NUM[i]]) * kf;
+    var pxT = FT.px !== null ? FT.px : clamp(S.lookX / 2, -1, 1);
+    var pyT = FT.py !== null ? FT.py : clamp(S.lookY, -1, 1) * 0.8;
+    F.px += (pxT - F.px) * kf;
+    F.py += (pyT - F.py) * kf;
+
+    S.squashV += (-170 * S.squash - 10 * S.squashV) * dt;
+    S.squash += S.squashV * dt;
+    headRoot.scale.set(1 - S.squash * 0.035, 1 + S.squash * 0.07, 1 - S.squash * 0.035);
+
+    var amp = reduceMotion ? 0.35 : 1;
+    if (S.shakeT > 0) S.shakeT = Math.max(0, S.shakeT - dt * 0.9);
+    body.rotation.z = Math.sin(t * 21) * 0.11 * S.shakeT * amp;
+    body.position.x = Math.sin(t * 21 + 0.6) * 0.2 * S.shakeT * amp;
+    if (S.vib > 0) {
+      S.vib -= dt;
+      body.position.x += (Math.random() - 0.5) * 0.1 * amp;
+      body.position.z = (Math.random() - 0.5) * 0.06 * amp;
+      body.rotation.y = (Math.random() - 0.5) * 0.03 * amp;
+    } else { body.position.z = 0; body.rotation.y = 0; }
+
+    S.lift += (S.liftT - S.lift) * (1 - Math.exp(-dt * 4));
+    var L = S.lift;
+    headRoot.position.y = L * 4.6 + Math.sin(t * 1.7) * 0.14 * L;
+    headRoot.rotation.y = Math.sin(t * 0.55) * 0.4 * L;
+    headRoot.rotation.z = Math.sin(t * 1.1) * 0.05 * L;
+
+    S.keyV += (-38 * S.key - 2.6 * S.keyV) * dt;
+    S.key += S.keyV * dt;
+    keyPivot.rotation.x = KEY_REST * (1 - L) + S.key * 0.35;
+    keyPivot.rotation.z = S.key * 0.6;
+
+    ledMat.color.copy(ledOn).multiplyScalar(0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 2.2)));
+  }
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+    last = now;
+    S.t += dt;
+    update(dt, S.t);
+    drawFace(S.t);
+    updateCamera(dt);
+    renderer.render(scene, camera);
+    updateBubble();
+    requestAnimationFrame(frame);
+  }
+
+  faceTarget('boot', true);
+  window.addEventListener('resize', resize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  resize();
+  drawFace(0);
+  requestAnimationFrame(function (now) { last = now; requestAnimationFrame(frame); });
+
+})();
+</script>
+</body>
+</html>
