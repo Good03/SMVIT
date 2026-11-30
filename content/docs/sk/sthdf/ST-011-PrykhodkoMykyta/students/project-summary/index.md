@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "project summary"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Project Summary – PRJ_888_ST007_ST011 Pocket Robot Buddy"
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Prykhodko Mykyta"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Prykhodko Mykyta"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: ["sthdf", "project-summary", "robotics"]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-11-27 20:26"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-27 20:26"
+modified: "2026-11-28 01:11"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -137,38 +137,42 @@ fm_reserved2: ""
 
 ## 🔖 Identifikácia
 ## 1️⃣ Názov projektu
-*(Jasný, výstižný, inšpiratívny – ako by sa mal objaviť na plagáte.)*
-- **Názov projektu:** `PRJ_XXX_<Názov>_<ST_XXX>_<ST_XXX>`
-- **Stručný popis:** 2–3 vety
+- **Názov projektu:** `PRJ_888_ST007_ST011` – **Pocket Robot Buddy**
+- **Stručný popis:** Miniatúrny robot-kamarát na kľúčenku. Ukazuje pixelové tváre na OLED displeji, otáča hlavou, kýcha (zvuk + vibrácia) a jazdí na malom pásovom podvozku. Hlava sa dá odpojiť a nosiť ako kľúčenka.
+
+| Koncept v4 | 3D model v Blenderi |
+|---|---|
+| ![Koncept v4](../../../PRJ_888_ST007_ST011/img/concept-v4.jpg) | ![Blender](../../../PRJ_888_ST007_ST011/img/2026-11-28_blender-model-print-plates.jpg) |
 
 ## 2️⃣ Členovia tímu
 
 | ST ID | Meno | Rola v tíme | Kompetencie |
 |-------|------|-------------|-------------|
-| ST001 |      | Project Lead | koordinácia |
-| ST002 |      | Developer | implementácia |
-| ST003 |      | Designer | UI/UX |
+| ST007 | Koliasnikov Nikita | Spoluautor – všetko robíme spolu | hardvér, firmvér, 3D dizajn, dokumentácia, plánovanie |
+| ST011 | Prykhodko Mykyta | Spoluautor – všetko robíme spolu | hardvér, firmvér, 3D dizajn, dokumentácia, plánovanie |
 
 ## 3️⃣ Motivácia tímu
-- Prečo ste si vybrali tento projekt?
-- Aký osobný alebo profesný zmysel má pre vás riešenie tejto témy?
-- Prečo je projekt dôležitý
-- Aký problém rieši
+- Chceli sme projekt, ktorý spája IT a digitálnu fabrikáciu: elektronika, firmvér, 3D kryt.
+- Robot s „osobnosťou“ nás baví – výsledok je hmatateľný.
+- Prejdeme celý vývoj fyzického produktu od nápadu po prototyp.
+- Rieši osamelosť pri počítači (kamarát na stôl) a dlhodobo neverbálnu komunikáciu na diaľku.
 
 ## 4️⃣ Cieľ a pridaná hodnota projektu
-- Aký je finálny cieľ
-- Ako spoznáme, že projekt je úspešný
+- **Cieľ:** funkčný prototyp MDP (7 položiek) – [vízia](../../../PRJ_888_ST007_ST011/projects/7ds/02.D2-Motivation/02.ProjectVision/index.md).
+- **Úspech:** ≥ 5 zo 7 položiek MDP funguje na hardvéri, hardvér ≤ 50 €, 1 KNIFE na študenta.
 
 ## 5️⃣ Popis riešenia
-- Stručne opíšte architektúru, nástroje a technológie, ktoré použijete.
-- Zamerajte sa na **"čo"** riešite, nie ešte "ako".
+- ESP32-C3 Super Mini, OLED 0.96" (SPI), servo SG90, vibračný modul, dotykový senzor TTP223, DC motor + DRV8833, LiPo 1000 mAh.
+- Firmvér v Arduino IDE (C++), 3D kryt v Blenderi, 3D tlač.
+- Dokumentácia: 7Ds, SDLC, Q12 v tomto repozitári.
 
 ## 6️⃣ Projektový plán
-- Odhadovaný čas na prácu: _x hodín / týždeň_
-- Predpokladaný stav v čase prezentácie: _MVP / prototyp / dokumentácia / funkčný produkt_
+- Čas na prácu: doteraz **35 h** spolu (tím, týždne 1–11), ≈ 3 h / týždeň
+- Náklady doteraz: **≈ 100 €** (diely + náradie)
+- Predpokladaný stav v čase prezentácie: **funkčný prototyp (MDP)**
 - Hlavné míľniky:
-  - [ ] Príprava
-  - [ ] Implementácia
+  - [x] Príprava (vízia, MDP, diely)
+  - [ ] Implementácia (prebieha: displej, tváre, servo, vibrácia, motor hotové)
   - [ ] Testovanie
   - [ ] Prezentácia
 
@@ -178,24 +182,29 @@ fm_reserved2: ""
   - [ ] prezentáciu
   - [ ] dokumentáciu
 
+Detail: [Plans & Milestones](../../../PRJ_888_ST007_ST011/projects/7ds/01.D1-Management/02.Plans-Milestones/index.md).
+
 ## 7️⃣ Zákazník a hodnoty
-- Kto by mohol byť používateľom projektu?
-- Čo mu to prinesie?
+- Študenti a ľudia pri počítači – kamarát na stôl, ktorý vylepší náladu.
+- Páry na diaľku (plná vízia) – neverbálna komunikácia cez spárované roboty.
+- Spolužiaci – návody (KNIFE) na zapojenie a firmvér.
 
 ## 8️⃣ Očakávané výstupy
-- Dokumentácia: (napr. README, KNIFE článok, demo stránka...)
-- Artefakty: (napr. prototyp, appka, vizualizácia...)
+- Dokumentácia: 7Ds, SDLC 01–09, Q12, 2× KNIFE, work log.
+- Artefakty: prototyp robota, firmvér v `app/firmware/`, 3D koncepty v `app/concepts/`, 3D model krytu.
 
 ## 📚 Kontext
-- KNIFE príspevky, literatúra, inšpirácie
+- [Instructables – DIY ESP32 Desktop Companion Robot](https://www.instructables.com/DIY-ESP32-Desktop-Companion-Robot-/)
+- [YouTube – inšpirácia](https://www.youtube.com/watch?v=DZxC5BGkKT8)
 
 ## 🧭 Riziká a závislosti
-- Riziká projektu
-- Na čom závisí
+- Veľkosť dielov vs. kryt kľúčenky; zlé kontakty bez spájkovania; čas.
+- Závisí na dodaní dielov a na prístupe k 3D tlačiarni.
+- Register rizík: [Risks](../../../PRJ_888_ST007_ST011/projects/7ds/01.D1-Management/04.Decisions/04.Risks/index.md).
 
 ## 9️⃣ Reflexia a ďalšie kroky
-Čo očakávate, že sa naučíte?
-Ako by sa projekt mohol rozvíjať ďalej?
+Naučíme sa embedded vývoj, zapojenie modulov, spájkovanie a 3D modelovanie.
+Ďalej: ruka, autonómne jazdy, hlasový asistent, spárované roboty.
 
 ---
 

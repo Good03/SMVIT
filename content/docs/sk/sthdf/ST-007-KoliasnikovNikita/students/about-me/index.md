@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "about me"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "About Me – Koliasnikov Nikita"
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Koliasnikov Nikita"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Koliasnikov Nikita"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: ["sthdf", "about-me"]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-11-27 20:35"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-27 20:35"
+modified: "2026-11-28 01:11"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -136,24 +136,27 @@ fm_reserved2: ""
 # 🙋 About Me
 
 ## 🔖 Základné informácie
-- Meno a priezvisko
-- Študentský GitHub profil (link)
-- Kontaktný e-mail
+- **Meno:** Nikita Koliasnikov (ST007)
+- **GitHub:** doplň
+- **Kontakt:** doplň (školský e-mail)
 
 ## 🎯 Profesijné záujmy
-- Oblasti, ktoré ma bavia (IT, dizajn, podnikanie, …)
-- Aké skúsenosti by som chcel získať
+- Riadenie IT projektov a plánovanie.
+- Hardvér a digitálna fabrikácia: výber dielov, 3D dizajn.
+- Chcem získať skúsenosť s vedením projektu od vízie po hotový prototyp.
 
 ## 💡 Moje hobby / záujmy
-- Šport, hudba, varenie, cestovanie …
-- Čokoľvek, čo odhaľuje „ľudskú stránku"
+- doplň
 
 ## 🚀 Očakávania od predmetu
-- Čo chcem dosiahnuť v rámci kurzu
-- Čo očakávam od spolupráce s tímom a komunitou
+- Prejsť celý cyklus 7Ds na reálnom projekte.
+- Naučiť sa modelovať v Blenderi a pripraviť diel na 3D tlač.
+- Spolupráca: pravidelné týždenné stretnutia tímu.
 
 ## 🚀 Čo viem ponúknuť
-- Čo chcem ponúknuť v rámci kurzu
+- Plánovanie, míľniky, riziká, nákup dielov.
+- Návod na ESP32-C3 + OLED bez spájkovania – KNIFE [KXXX007](../../../../knifes/KXXX007-esp32c3-oled-spi-bez-spajkovania/index.md).
+- Jazyky: ukrajinčina, ruština, angličtina, slovenčina.
 
 ## Navigácia
 - [↩️ Späť](../index.md)

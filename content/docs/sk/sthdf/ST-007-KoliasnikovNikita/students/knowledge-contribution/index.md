@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "knowledge contribution"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Knowledge Contribution – KNIFE KXXX007"
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Koliasnikov Nikita"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Koliasnikov Nikita"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: ["sthdf", "knife", "esp32"]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-11-27 20:35"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-27 20:35"
+modified: "2026-11-28 01:11"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,37 +135,12 @@ fm_reserved2: ""
 
 # 📚 Knowledge Contribution
 
-Toto deliverable je v systéme reprezentované ako **KNIFE** — samostatný
-príspevok so štandardnou KNIFE štruktúrou (účel, princíp, aplikácia,
-detailný článok, tipy, hodnota).
+Môj KNIFE: [KXXX007 – ESP32-C3 Super Mini a SPI OLED bez spájkovania](../../../../knifes/KXXX007-esp32c3-oled-spi-bez-spajkovania/index.md)
 
-## 🔖 Názov a stručný popis
-- Téma, ktorou prispievam
-- Prečo je dôležitá
+- **Téma:** od inštalácie Arduino IDE po animované tváre na 7-pinovom SPI OLED displeji – bez spájkovačky.
+- **Prečo je dôležitá:** začiatočník rozbehne displej za 1 hodinu a vyhne sa chybám, ktoré nás stáli dni (port, čierny displej, makrá `RX`/`TX`, stratený sketch).
 
-## 🎯 Čo rieši (účel, cieľ)
-
-## 🧩 Ako to rieši (princíp)
-
-## 🧪 Ako to použiť (aplikácia)
-
----
-
-## ⚡ Rýchly návod (Top)
-
-## 📜 Detailný článok
-
-## 💡 Tipy a poznámky
-
-## ✅ Hodnota / Zhrnutie
-
-## 🗂️ Taxonómia KNIFE
-- **Kategória:** (napr. IT, Startup, Teamwork)
-- **Typ:** (návod, prípadová štúdia, reflexia)
-- **Tagy:** (kľúčové slová)
-
-## 🌍 Referencie
-- Linky na zdroje, ktoré som použil
+> `KXXX007` je dočasné ID – po pridelení ID od vyučujúceho sa priečinok premenuje.
 
 ## Navigácia
 - [↩️ Späť](../index.md)

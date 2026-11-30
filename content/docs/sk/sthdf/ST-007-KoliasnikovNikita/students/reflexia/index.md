@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "reflexia"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Reflexia – Koliasnikov Nikita (návrh, prepísať vlastnými slovami)"
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Koliasnikov Nikita"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Koliasnikov Nikita"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: ["sthdf", "reflexia"]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-11-27 20:35"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-27 20:35"
+modified: "2026-11-28 01:11"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,15 @@ fm_reserved2: ""
 
 # 🪞 Reflexia a spätná väzba
 
-1. Čo bolo pre teba v tomto predmete/úlohe najľahšie?
-2. Čo bolo najťažšie a prečo?
-3. Čo nové si sa naučil?
-4. Ako by si postupoval inak, keby si mal začať odznova?
-5. Ako to súvisí s tvojím projektom alebo budúcou praxou?
-6. Akú jednu vetu by si chcel, aby si z tohto zapamätali tvoji spolužiaci?
-7. Čo by si odporučil na zlepšenie predmetu?
+> Návrh z faktov projektu. Prepíš vlastnými slovami – reflexia sa hodnotí individuálne.
+
+1. **Čo bolo najľahšie?** Nápad a vízia – tému sme mali rýchlo a obaja nás bavila.
+2. **Čo bolo najťažšie a prečo?** Odhad dielov a času. Do obchodu sme sa museli vracať, čakanie na diely zdržalo implementáciu.
+3. **Čo nové som sa naučil?** Rozdeliť veľkú víziu na MDP, viesť riziká a rozhodnutia, iterovať dizajn (5 konceptov → skice → Blender).
+4. **Čo by som urobil inak?** Skôr by sme si zmerali diely a nakreslili rozmery, až potom vyberali vzhľad. Náradie by som kúpil v prvom nákupe.
+5. **Súvis s projektom / praxou:** Plánovanie, rozpočet a riziká sú rovnaké v každom projekte – hardvér ich len ukáže rýchlejšie.
+6. **Jedna veta pre spolužiakov:** Malý hotový scope je lepší ako veľká nedokončená vízia.
+7. **Odporúčanie pre predmet:** Viac príkladov vyplnených 7Ds stránok a termíny míľnikov hneď na začiatku semestra.
 
 ## Navigácia
 - [↩️ Späť](../index.md)

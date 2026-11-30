@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "reflexia"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Reflexia – Prykhodko Mykyta (návrh, prepísať vlastnými slovami)"
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Prykhodko Mykyta"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Prykhodko Mykyta"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: ["sthdf", "reflexia"]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-11-27 20:26"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-27 20:26"
+modified: "2026-11-28 01:11"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,13 +135,15 @@ fm_reserved2: ""
 
 # 🪞 Reflexia a spätná väzba
 
-1. Čo bolo pre teba v tomto predmete/úlohe najľahšie?
-2. Čo bolo najťažšie a prečo?
-3. Čo nové si sa naučil?
-4. Ako by si postupoval inak, keby si mal začať odznova?
-5. Ako to súvisí s tvojím projektom alebo budúcou praxou?
-6. Akú jednu vetu by si chcel, aby si z tohto zapamätali tvoji spolužiaci?
-7. Čo by si odporučil na zlepšenie predmetu?
+> Návrh z faktov projektu. Prepíš vlastnými slovami – reflexia sa hodnotí individuálne.
+
+1. **Čo bolo najľahšie?** Firmvér pre tváre na displeji. Keď displej raz fungoval, nové výrazy sa pridávali rýchlo.
+2. **Čo bolo najťažšie a prečo?** Hardvér bez skúseností: nevedeli sme, aké diely presne kúpiť, a spájkovanie so zlým náradím nefungovalo. Zlé kontakty na breadboarde stáli veľa času.
+3. **Čo nové som sa naučil?** Zapojiť ESP32-C3 s displejom, servom, motorom a senzorom; rozdiel 3.3 V vs. 5 V; PWM pre servo; prácu s Docusaurus šablónou a Gitom.
+4. **Čo by som urobil inak?** Pred nákupom by som spísal presný zoznam dielov s pinmi a napätím a hneď kúpil breadboard a spájkovačku. Work log by som písal každý týždeň.
+5. **Súvis s projektom / praxou:** Celý cyklus od vízie po prototyp je rovnaký ako v reálnom vývoji produktu – len menší.
+6. **Jedna veta pre spolužiakov:** Najprv otestuj každý diel zvlášť, až potom spájaj.
+7. **Odporúčanie pre predmet:** Funkčná šablóna repozitára hneď na začiatku semestra (build padal) a vzorový vyplnený projekt.
 
 ## Navigácia
 - [↩️ Späť](../index.md)

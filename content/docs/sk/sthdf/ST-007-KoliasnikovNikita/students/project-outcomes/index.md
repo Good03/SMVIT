@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "project outcomes"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Project Outcomes – stav a výstupy Pocket Robot Buddy"
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Koliasnikov Nikita"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Koliasnikov Nikita"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: ["sthdf", "outcomes", "robotics"]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-11-27 20:35"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-27 20:35"
+modified: "2026-11-28 01:11"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,25 +135,48 @@ fm_reserved2: ""
 
 # 📦 Project Outcomes
 
-## 🔖 Stav projektu
-- Stručný update (čo funguje, čo nie)
+## 🔖 Stav projektu (28. 11. 2026)
+- **Funguje:** OLED displej, 9 animovaných tvárí, otáčanie hlavy (servo), vibrácia, DC motor cez DRV8833.
+- **Rozpracované:** reakcia na dotyk (senzor zapojený), 3D model v Blenderi.
+- **Chýba:** zvuk, batéria, 2. servo, 2. motor, odnímateľná hlava, spájkovanie.
 
 ## 🧩 Výstupy podľa SDLC / V-modelu
-1. Business požiadavky
-2. Top Level Architecture
-3. Solution Architecture
-4. Analysis
-5. Design
-6. Implementation
-7. Verification & Testing
-8. Operation
+1. Business požiadavky → [01 Requirements](../../../PRJ_888_ST007_ST011/projects/sdlc/01-Requirements/index.md)
+2. Top Level Architecture → [Architecture diagram](../../../PRJ_888_ST007_ST011/projects/sdlc/03-Design/architecture-diagram.md)
+3. Solution Architecture → [Data model](../../../PRJ_888_ST007_ST011/projects/sdlc/03-Design/data-model.md)
+4. Analysis → [02 Analysis](../../../PRJ_888_ST007_ST011/projects/sdlc/02-Analysis/index.md)
+5. Design → [UI mockups](../../../PRJ_888_ST007_ST011/projects/sdlc/03-Design/ui-mockups.md)
+6. Implementation → [04 Implementation](../../../PRJ_888_ST007_ST011/projects/sdlc/04-Implementation/index.md)
+7. Verification & Testing → [05 Testing](../../../PRJ_888_ST007_ST011/projects/sdlc/05-Testing/index.md)
+8. Operation → [06 Deployment](../../../PRJ_888_ST007_ST011/projects/sdlc/06-Deployment/index.md), [User guide](../../../PRJ_888_ST007_ST011/projects/sdlc/08-Documentation/user-guide.md)
 
 ## 🏆 Finálny produkt
-- Čo tím reálne dodal
-- Ako to vyzerá (screenshoty, demo, repo link)
+- Kód: [github.com/Good03/SMVIT/tree/main/app](https://github.com/Good03/SMVIT/tree/main/app)
+- Demo video: doplň
+- Fotky:
+
+![Tváre](../../../PRJ_888_ST007_ST011/img/2026-11-02_faces-first-run.jpg)
+
+| Servo (hlava) | Vibrácia, dotyk, motor |
+|---|---|
+| ![Servo](../../../PRJ_888_ST007_ST011/img/2026-11-09_servo-wiring.jpg) | ![Motor](../../../PRJ_888_ST007_ST011/img/2026-11-02_breadboard-full-motor.jpg) |
+| **Skica** | **3D model (Blender)** |
+| ![Skica](../../../PRJ_888_ST007_ST011/img/2026-11-09_sketch-body-dimensions.jpg) | ![Blender](../../../PRJ_888_ST007_ST011/img/2026-11-28_blender-model-exploded.jpg) |
+
+Všetky fotky: [Galéria](../../../PRJ_888_ST007_ST011/gallery/index.md)
 
 ## 🧭 Porovnanie s Project Summary
-- Čo sme plánovali vs. čo sme naozaj dodali
+
+| Plánované (Summary / MDP) | Dodané | Stav |
+|---|---|---|
+| Telo na pásoch | 1 DC motor + DRV8833 na breadboarde | 🟡 |
+| Pixelové tváre | 9 animovaných tvárí | ✅ |
+| Reakcia na dotyk | Senzor zapojený | 🟡 |
+| Odnímateľná hlava | – | ⏳ |
+| Pohyb hlavy (2 osi, náhodne) | 1 os, podľa tváre | 🟡 |
+| Kýchnutie (zvuk + vibrácia + tvár) | Tvár + vibrácia | 🟡 |
+| Batéria | Diely sú, nezapojené | ⏳ |
+| Hardvér ≤ 50 € | ≈ 100 € spolu (diely + náradie, opakované nákupy) | 🟡 prekročené |
 
 ---
 

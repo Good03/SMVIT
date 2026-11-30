@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "knowledge contribution"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Knowledge Contribution – KNIFE KXXX011"
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Prykhodko Mykyta"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Prykhodko Mykyta"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: ["sthdf", "knife", "docusaurus"]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-11-27 20:26"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-27 20:26"
+modified: "2026-11-28 01:11"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "done"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,37 +135,12 @@ fm_reserved2: ""
 
 # 📚 Knowledge Contribution
 
-Toto deliverable je v systéme reprezentované ako **KNIFE** — samostatný
-príspevok so štandardnou KNIFE štruktúrou (účel, princíp, aplikácia,
-detailný článok, tipy, hodnota).
+Môj KNIFE: [KXXX011 – Oprava buildu Docusaurus v triednej šablóne 2026](../../../../knifes/KXXX011-docusaurus-build-fix-class-template/index.md)
 
-## 🔖 Názov a stručný popis
-- Téma, ktorou prispievam
-- Prečo je dôležitá
+- **Téma:** 5 chýb, pre ktoré nejde zbuildovať triedna šablóna 2026, a presné príkazy na ich opravu.
+- **Prečo je dôležitá:** bez funkčného `make build` nikto z triedy neuvidí svoje stránky; oprava trvá 15 minút namiesto hodín hľadania.
 
-## 🎯 Čo rieši (účel, cieľ)
-
-## 🧩 Ako to rieši (princíp)
-
-## 🧪 Ako to použiť (aplikácia)
-
----
-
-## ⚡ Rýchly návod (Top)
-
-## 📜 Detailný článok
-
-## 💡 Tipy a poznámky
-
-## ✅ Hodnota / Zhrnutie
-
-## 🗂️ Taxonómia KNIFE
-- **Kategória:** (napr. IT, Startup, Teamwork)
-- **Typ:** (návod, prípadová štúdia, reflexia)
-- **Tagy:** (kľúčové slová)
-
-## 🌍 Referencie
-- Linky na zdroje, ktoré som použil
+> `KXXX011` je dočasné ID – po pridelení ID od vyučujúceho sa priečinok premenuje.
 
 ## Navigácia
 - [↩️ Späť](../index.md)

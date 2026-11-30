@@ -26,17 +26,17 @@ dao: "sthdf"
 title: "pitch presentation"
 
 # Krátky popis – dopĺňa používateľ (voliteľné)
-description: "{{DESCRIPTION}}"
+description: "Pitch – Pocket Robot Buddy"
 
 
 # 👥 AUTHORSHIP ------------------------------------------------------
 
 # Hlavný autor – z globálneho configu
-author: "Roman Kazicka"
+author: "Prykhodko Mykyta"
 
 # Zoznam autorov – generuje skript
 authors:
-  - "Roman Kazicka"
+  - "Prykhodko Mykyta"
 
 
 # 🗂 CLASSIFICATION ---------------------------------------------------
@@ -56,7 +56,7 @@ priority: ""
 #   - účel: tutorial, guide, pattern, case-study
 #   - téma: git, backup, ai, communication
 #   - úroveň: beginner, intermediate, advanced
-tags: []
+tags: ["sthdf", "pitch", "robotics"]
 
 
 # 🌍 LOCALIZATION -----------------------------------------------------
@@ -71,10 +71,10 @@ locale: "sk"
 created: "2026-11-27 20:26"
 
 # Dátum poslednej úpravy – dopĺňa človek
-modified: "2026-11-27 20:26"
+modified: "2026-11-28 01:11"
 
 # Stav dokumentu – default "backlog"
-status: "backlog"
+status: "inprogress"
 
 # Viditeľnosť – default "public"
 privacy: "public"
@@ -135,42 +135,41 @@ fm_reserved2: ""
 
 # 🎤 Pitch Presentation
 
+**Slajdy a scenár:** [Prezentácia stavu – týždeň 12](../../../PRJ_888_ST007_ST011/presentation/index.md)
+
 ## 1. Problém
-- aký problém riešime
+- Pri počítači trávime veľa času sami; bežné gadgety sú „mŕtve“.
+- Páry a rodiny na diaľku nemajú jednoduchý neverbálny kanál komunikácie.
 
 ## 2. Riešenie
-- čo ponúkame
+- **Pocket Robot Buddy** – robot na kľúčenku s pixelovými tvárami, pohybom hlavy, kýchaním a malým pásovým podvozkom.
+- Dnes funguje: displej, 9 tvárí, otáčanie hlavy, vibrácia, motor.
+
+| Koncept v4 | Prototyp | 3D model |
+|---|---|---|
+| ![v4](../../../PRJ_888_ST007_ST011/img/concept-v4.jpg) | ![Tváre](../../../PRJ_888_ST007_ST011/img/2026-11-02_faces-first-run.jpg) | ![Blender](../../../PRJ_888_ST007_ST011/img/2026-11-28_blender-model-print-plates.jpg) |
 
 ## 3. Hodnota
-- kto z toho profituje a ako
+- Používateľ: kamarát na stôl aj na kľúče, ktorý zlepší náladu.
+- Spolužiaci / DIY komunita: otvorené návody a 3D súbory.
 
 ## 4. Biznis model
-- ako by sme to monetizovali (aj v hypotéze)
+- Hypotéza: DIY kit (diely ≈ 40–50 €, predaj ≈ 60 €) a hotový robot.
+- Neskôr balíček 2 spárovaných robotov ako darček pre páry.
 
 ## 5. Tím
-- prečo sme my tí správni ľudia
+- **Nikita Koliasnikov (ST007)** a **Mykyta Prykhodko (ST011)**.
+- Všetko robíme spolu: nápad, nákup dielov, zapojenie, firmvér, 3D model, dokumentácia.
 
 ## 6. Call to action
-- čo potrebujeme od investorov (čas, peniaze, feedback)
+- Spätná väzba na dizajn v4 a na scope MDP.
+- Prístup k 3D tlačiarni na fakulte.
+- Rada k napájaniu z LiPo batérie a k spájkovaniu.
 
-## 🛠️ Štruktúra pitchu
-1. **Problém** – aký problém riešime?
-2. **Riešenie** – čo sme vyvinuli?
-3. **Trh / Kontext** – pre koho to je, aký má dopad?
-4. **Tím** – kto sme, aké máme roly?
-5. **Výzva** – čo potrebujeme (čas, ľudí, investíciu)?
+![Breadboard](../../../PRJ_888_ST007_ST011/img/2026-11-02_breadboard-full-motor.jpg)
 
 ## ⏱️ Časovanie
-- Max 5–7 minút na prezentáciu
-- 2–3 minúty Q&A
-
-## 📊 Podklady
-- 3–5 slajdov (stručné, vizuálne)
-- 1 demo / ukážka výsledku
-
-## 🧭 Tipy
-- Menej textu, viac vizualizácií
-- Jedna hlavná myšlienka na slide
+- 7 minút prezentácia + live demo, 3 minúty Q&A.
 
 ## Navigácia
 - [↩️ Späť](../index.md)
